@@ -31,29 +31,29 @@
 					<skip>false</skip>
 				</configuration>
 			</plugin>
-			
+
 	<plugin>
-		
+
 		<groupId>org.codehaus.mojo</groupId>
 		<artifactId>jaxws-maven-plugin</artifactId>
 		<version>1.12</version>
-			
+
 		</plugin>
-		
-  
+
+
 		</plugins>
 
 	</build>
 	<dependencies>
-		<!-- Import the CDI API, we use provided scope as the API is included in 
+		<!-- Import the CDI API, we use provided scope as the API is included in
 			JBoss WildFly -->
 		<dependency>
 			<groupId>javax.enterprise</groupId>
 			<artifactId>cdi-api</artifactId>
 			<scope>provided</scope>
 		</dependency>
-		
-		<!-- Import the EJB API, we use provided scope as the API is included in 
+
+		<!-- Import the EJB API, we use provided scope as the API is included in
 			JBoss WildFly -->
 		<dependency>
 			<groupId>org.jboss.spec.javax.ejb</groupId>
@@ -164,31 +164,31 @@
 			<artifactId>itext-rtf</artifactId>
 			<version>2.1.3</version>
 		</dependency>
-		
+
 		<dependency>
 			<groupId>org.apache.poi</groupId>
 			<artifactId>poi</artifactId>
 			<version>3.1-FINAL</version>
 		</dependency>
-		
+
 		<dependency>
 			<groupId>commons-io</groupId>
 			<artifactId>commons-io</artifactId>
 			<version>2.4</version>
 		</dependency>
-		
+
 		<dependency>
 			<groupId>ispyb</groupId>
 			<artifactId>ispyb-userportal-gen</artifactId>
 			<version>1.9</version>
 		</dependency>
-		
+
 		<dependency>
 			<groupId>org.json</groupId>
 			<artifactId>json</artifactId>
 			<version>20160810</version>
 		</dependency>
-	
+
 	<dependency>
 			<groupId>org.slf4j</groupId>
 			<artifactId>slf4j-api</artifactId>
@@ -201,15 +201,15 @@
 			<version>1.7.5</version>
 			<scope>runtime</scope>
 		</dependency>
-		
+
 	<dependency>
 		<groupId>org.codehaus.mojo</groupId>
 		<artifactId>jaxws-maven-plugin</artifactId>
 		<version>1.12</version>
 	</dependency>
-		
+
 	</dependencies>
-	
+
 	  <!--  profiles to separate environment properties -->
   <profiles>
     <profile>
@@ -220,14 +220,14 @@
 				<value>production</value>
 			</property>
       	</activation>
-  		
+
   		<properties>
   			<js.minimized>true</js.minimized>
   			<js.alternative.path.enabled>false</js.alternative.path.enabled>
   			<js.alternative.path> </js.alternative.path>
-  			
+
   			<mail.report.industry>prod</mail.report.industry>
-  			
+
   		</properties>
   	</profile>
 
@@ -244,7 +244,7 @@
   			<js.alternative.path>http://172.26.4.24:8082</js.alternative.path>
   			<js.alternative.path.enabled>true</js.alternative.path.enabled>
   			<data.path>W:</data.path>
-  			
+
   			<mail.report.industry>test</mail.report.industry>
   		</properties>
   	</profile>
@@ -262,12 +262,80 @@
   			<js.alternative.path>http://172.26.4.24:8082</js.alternative.path>
   			<js.alternative.path.enabled>true</js.alternative.path.enabled>
   			<data.path>/work/ademaria/data/pyarch/</data.path>
-  			
+
   			<mail.report.industry>test</mail.report.industry>
   		</properties>
   	</profile>
 
-  <!--  profiles to separate site dependent properties -->  
+  <!--  profiles to separate site dependent properties -->
+	  <profile>
+		  <id>ispyb.site-SSRF</id>
+		  <activation>
+			  <property>
+				  <name>ispyb.site</name>
+				  <value>SSRF</value>
+			  </property>
+		  </activation>
+
+		  <properties>
+			  <ispyb.dbDialect>MYSQL</ispyb.dbDialect>
+			  <ispyb.dbJndiName.direct>java:jboss/ispyb_db_direct</ispyb.dbJndiName.direct>
+			  <ispyb.authentication.method>LDAP</ispyb.authentication.method>
+			  <ispyb.authorisation.proposals.source>database</ispyb.authorisation.proposals.source>
+
+			  <ldap.employee.resource>ldap://192.168.50.51:389/</ldap.employee.resource>
+			  <ldap.people>ou=People,dc=ssrf,dc=localhost</ldap.people>
+			  <ldap.attribute>uid</ldap.attribute>
+
+			  <ispyb.root.folder>/data/pyarch/</ispyb.root.folder>
+			  <ispyb.uploaded.root.folder>/data/pyarch/pdb/</ispyb.uploaded.root.folder>
+			  <ispyb.upload.folder.pdf>/data/pyarch/pdb/pdf/</ispyb.upload.folder.pdf>
+
+			  <ispyb.server.name.prod>wwws.ssrf.cn</ispyb.server.name.prod>
+			  <ispyb.server.name.prod.alias>ispyb.esrf.fr</ispyb.server.name.prod.alias>
+			  <ispyb.server.name.prod.ext>160.103.210.124</ispyb.server.name.prod.ext>
+			  <ispyb.server.name.test>ispyvalid.esrf.fr</ispyb.server.name.test>
+
+			  <shipping.container.capacity>16</shipping.container.capacity>
+			  <samplechanger.container.capacity>16</samplechanger.container.capacity>
+			  <samplechanger.locations>24</samplechanger.locations>
+
+			  <ispyb.dataprocessing.denzo>true</ispyb.dataprocessing.denzo>
+			  <ispyb.path.mappingstyle>SSRF</ispyb.path.mappingstyle>
+			  <ispyb.bcm>mxcube</ispyb.bcm>
+
+			  <mail.smtp.host>smtp.esrf.fr</mail.smtp.host>
+			  <mail.admin>solange.delageniere@esrf.fr</mail.admin>
+			  <mail.dev>solange.delageniere@esrf.fr</mail.dev>
+			  <mail.ispyb>ispyb@esrf.fr</mail.ispyb>
+			  <mail.stores>dewar-stores@esrf.fr</mail.stores>
+
+			  <dewar.label.template>ParcelLabelsTemplate.pdf</dewar.label.template>
+
+			  <mail.report.industry.from>mxind@esrf.fr</mail.report.industry.from>
+			  <mail.report.industry.cc>ix@esrf.fr</mail.report.industry.cc>
+			  <mail.report.industry.cc.fx12>wang.weiru@gene.com </mail.report.industry.cc.fx12>
+
+			  <mail.report.industry.bcc>delageni@esrf.fr</mail.report.industry.bcc>
+
+			  <dictionary.site>The SSRF</dictionary.site>
+			  <dictionary.bcm>mxCuBE</dictionary.bcm>
+
+			  <ispyb.authorisation.active>true</ispyb.authorisation.active>
+
+			  <userportal.webservices.url>https://smis.esrf.fr/SMISServer-ejb3/SMISWebService/SMISWebServiceBean?wsdl</userportal.webservices.url>
+
+
+			  <ispyb.userportal.link>SMIS</ispyb.userportal.link>
+			  <ispyb.upload.folder.json>/data/pyarch/pdb/json/</ispyb.upload.folder.json>
+
+			  <ispyb.shipping.reimburseddewars>true</ispyb.shipping.reimburseddewars>
+			  <shipment.upload.template>ispyb-template6.2_shipment.xlt</shipment.upload.template>
+			  <shipment.upload.populatedTemplate>ispyb-template6.2_shipment.xls</shipment.upload.populatedTemplate>
+
+
+		  </properties>
+	  </profile>
   	<profile>
   		<id>ispyb.site-ESRF</id>
 		<activation>
@@ -276,34 +344,34 @@
 				<value>ESRF</value>
 			</property>
 		</activation>
-  		
+
   		<properties>
   			<ispyb.dbDialect>MYSQL</ispyb.dbDialect>
   			<ispyb.dbJndiName.direct>java:jboss/ispyb_db_direct</ispyb.dbJndiName.direct>
   			<ispyb.authentication.method>LDAP</ispyb.authentication.method>
   			<ispyb.authorisation.proposals.source>database</ispyb.authorisation.proposals.source>
-  			
+
   			<ldap.employee.resource>ldap://ldap.esrf.fr:389/</ldap.employee.resource>
   			<ldap.people>ou=people,dc=esrf,dc=fr</ldap.people>
   			<ldap.attribute>uid</ldap.attribute>
-  			
+
   			<ispyb.root.folder>/data/pyarch/</ispyb.root.folder>
   			<ispyb.uploaded.root.folder>/data/pyarch/pdb/</ispyb.uploaded.root.folder>
   			<ispyb.upload.folder.pdf>/data/pyarch/pdb/pdf/</ispyb.upload.folder.pdf>
-  			
+
   			<ispyb.server.name.prod>wwws.esrf.fr</ispyb.server.name.prod>
   			<ispyb.server.name.prod.alias>ispyb.esrf.fr</ispyb.server.name.prod.alias>
   			<ispyb.server.name.prod.ext>160.103.210.124</ispyb.server.name.prod.ext>
   			<ispyb.server.name.test>ispyvalid.esrf.fr</ispyb.server.name.test>
-  			
+
   			<shipping.container.capacity>16</shipping.container.capacity>
 			<samplechanger.container.capacity>16</samplechanger.container.capacity>
 			<samplechanger.locations>24</samplechanger.locations>
-				
+
   			<ispyb.dataprocessing.denzo>true</ispyb.dataprocessing.denzo>
   			<ispyb.path.mappingstyle>ESRF</ispyb.path.mappingstyle>
   			<ispyb.bcm>mxcube</ispyb.bcm>
-  			
+
   			<mail.smtp.host>smtp.esrf.fr</mail.smtp.host>
   			<mail.admin>solange.delageniere@esrf.fr</mail.admin>
   			<mail.dev>solange.delageniere@esrf.fr</mail.dev>
@@ -311,24 +379,24 @@
   			<mail.stores>dewar-stores@esrf.fr</mail.stores>
 
 			<dewar.label.template>ParcelLabelsTemplate.pdf</dewar.label.template>
-  			
+
   			<mail.report.industry.from>mxind@esrf.fr</mail.report.industry.from>
-			<mail.report.industry.cc>ix@esrf.fr</mail.report.industry.cc>					
+			<mail.report.industry.cc>ix@esrf.fr</mail.report.industry.cc>
 			<mail.report.industry.cc.fx12>wang.weiru@gene.com </mail.report.industry.cc.fx12>
-			
+
 			<mail.report.industry.bcc>delageni@esrf.fr</mail.report.industry.bcc>
-			
-			<dictionary.site>The ESRF</dictionary.site> 
+
+			<dictionary.site>The ESRF</dictionary.site>
 			<dictionary.bcm>mxCuBE</dictionary.bcm>
-			
+
 			<ispyb.authorisation.active>true</ispyb.authorisation.active>
-			
+
 			<userportal.webservices.url>https://smis.esrf.fr/SMISServer-ejb3/SMISWebService/SMISWebServiceBean?wsdl</userportal.webservices.url>
 
 
-  			 <ispyb.userportal.link>SMIS</ispyb.userportal.link>  
+  			 <ispyb.userportal.link>SMIS</ispyb.userportal.link>
   			 <ispyb.upload.folder.json>/data/pyarch/pdb/json/</ispyb.upload.folder.json>
-  			 
+
   			 <ispyb.shipping.reimburseddewars>true</ispyb.shipping.reimburseddewars>
 			<shipment.upload.template>ispyb-template6.2_shipment.xlt</shipment.upload.template>
 			<shipment.upload.populatedTemplate>ispyb-template6.2_shipment.xls</shipment.upload.populatedTemplate>
@@ -408,13 +476,13 @@
 				<js.minimized>true</js.minimized>
 				<js.alternative.path></js.alternative.path>
 				<js.alternative.path.enabled>false</js.alternative.path.enabled>
-				
+
 				<ispyb.dbDialect>MYSQL</ispyb.dbDialect>
 				<ispyb.dbJndiName>java:/mysql/ispyb_db</ispyb.dbJndiName>
 				<ispyb.dbJndiName.direct>java:jboss/ispyb_db_direct</ispyb.dbJndiName.direct>
 				<ispyb.authentication.method>LDAP</ispyb.authentication.method>
 				<ispyb.authorisation.proposals.source>database</ispyb.authorisation.proposals.source>
-				
+
 	  			<ldap.employee.resource></ldap.employee.resource>
 	  			<ldap.people></ldap.people>
 	  			<ldap.attribute>uid</ldap.attribute>
@@ -422,7 +490,7 @@
 				<ispyb.root.folder>/data/pyarch/</ispyb.root.folder>
 				<ispyb.uploaded.root.folder>/data/pyarch/pdb/</ispyb.uploaded.root.folder>
 				<ispyb.upload.folder.pdf>/data/pyarch/pdb/pdf/</ispyb.upload.folder.pdf>
-				
+
 				<ispyb.server.name.prod>ispyb.synchrotron-soleil.fr</ispyb.server.name.prod>
 				<ispyb.server.name.prod.alias>ispyb.synchrotron-soleil.fr</ispyb.server.name.prod.alias>
 				<ispyb.server.name.prod.ext>sundemo.synchrotron-soleil.fr</ispyb.server.name.prod.ext>
@@ -431,7 +499,7 @@
 				<shipping.container.capacity>16</shipping.container.capacity>
 				<samplechanger.container.capacity>16</samplechanger.container.capacity>
 				<samplechanger.locations>5</samplechanger.locations>
-				
+
 				<ispyb.dataprocessing.denzo>true</ispyb.dataprocessing.denzo>
 				<ispyb.path.mappingstyle>SOLEIL</ispyb.path.mappingstyle>
 				<ispyb.bcm>mxcube</ispyb.bcm>
@@ -446,7 +514,7 @@
 				<mail.report.industry.cc>sunset.dev@synchrotron-soleil.fr</mail.report.industry.cc>
 				<mail.report.industry.cc.fx12>sunset.dev@synchrotron-soleil.fr</mail.report.industry.cc.fx12>
 				<mail.report.industry.bcc></mail.report.industry.bcc>
-				
+
 
 				<database.driver>oracle.jdbc.driver.OracleDriver.fr</database.driver>
 				<database.url>jdbc:oracle:thin:@localhost:1521:xe</database.url>
@@ -455,10 +523,10 @@
 
 				<dictionary.site>SOLEIL</dictionary.site>
 				<dictionary.bcm>mxCuBE</dictionary.bcm>
-				
+
 				<userportal.webservices.url>http://suntest.synchrotron-soleil.fr:8092/jaxws/SMISWebService/SMISWebServiceBean?wsdl</userportal.webservices.url>
 				<userportal.url>http://suntest.synchrotron-soleil.fr:8084/sunset/main?function=proposal_personal</userportal.url>
-				
+
 				<ispyb.authorisation.active>false</ispyb.authorisation.active>
 				<ispyb.userportal.link>SMIS</ispyb.userportal.link>
 				<ispyb.upload.folder.json>/data/pyarch/pdb/json/</ispyb.upload.folder.json>
@@ -469,10 +537,10 @@
 
 
 		</properties>
-  	</profile> 
-  	
+  	</profile>
+
   	<profile>
-  		<id>ispyb.site-MAXIV</id>  		
+  		<id>ispyb.site-MAXIV</id>
 		<activation>
 			<property>
 				<name>ispyb.site</name>
@@ -537,12 +605,12 @@
 			<ispyb.userportal.link>SMIS</ispyb.userportal.link>
 			<userportal.url>duo.maxiv.lu.se:3000</userportal.url>
 			<ispyb.upload.folder.json>/data/ispyb/pyarch/pdb/json/</ispyb.upload.folder.json>
-			
+
             <ispyb.shipping.reimburseddewars>false</ispyb.shipping.reimburseddewars>
 
 			<shipment.upload.template>ispyb-template6.2_shipment_MAXIV.xlt</shipment.upload.template>
 			<shipment.upload.populatedTemplate>ispyb-template6.2_shipment_MAXIV.xls</shipment.upload.populatedTemplate>
-  			
+
   		</properties>
   	</profile>
 	<profile>
@@ -608,7 +676,7 @@
 			<shipment.upload.populatedTemplate>ispyb-template6.2_shipment.xls</shipment.upload.populatedTemplate>
 		</properties>
 	</profile>
-  	
+
   	<profile>
   		<id>ispyb.site-GENERIC</id>
 		<activation>
@@ -617,45 +685,45 @@
 				<value>GENERIC</value>
 			</property>
 		</activation>
-  		
+
   		<properties>
   			<ispyb.dbDialect>MYSQL</ispyb.dbDialect>
   			<ispyb.dbJndiName.direct>java:jboss/ispyb_db_direct</ispyb.dbJndiName.direct>
   			<ispyb.authentication.method>SIMPLE</ispyb.authentication.method>
   			<ispyb.authorisation.proposals.source>database</ispyb.authorisation.proposals.source>
-  			  			
+
   			<ispyb.root.folder>${java.io.tmpdir}/${user.name}/ispyb/</ispyb.root.folder>
   			<ispyb.uploaded.root.folder>${ispyb.root.folder}upload/</ispyb.uploaded.root.folder>
-  			
+
   			<ispyb.server.name.prod>localhost</ispyb.server.name.prod>
   			<ispyb.server.name.prod.alias>localhost</ispyb.server.name.prod.alias>
   			<ispyb.server.name.prod.ext>127.0.0.1</ispyb.server.name.prod.ext>
   			<ispyb.server.name.test>localhost</ispyb.server.name.test>
-  			
+
   			<shipping.container.capacity>16</shipping.container.capacity>
 			<samplechanger.container.capacity>16</samplechanger.container.capacity>
 			<samplechanger.locations>5</samplechanger.locations>
-				
+
   			<ispyb.dataprocessing.denzo>true</ispyb.dataprocessing.denzo>
   			<ispyb.path.mappingstyle>GENERIC</ispyb.path.mappingstyle>
   			<ispyb.bcm>mxcube</ispyb.bcm>
-  			
+
   			<mail.smtp.host>localhost</mail.smtp.host>
   			<mail.admin>${user.name}@localhost</mail.admin>
   			<mail.dev>${user.name}@localhost</mail.dev>
   			<mail.ispyb>${user.name}@localhost</mail.ispyb>
   			<mail.stores>${user.name}@localhost</mail.stores>
-  			
+
   			<mail.report.industry.from>${user.name}@localhost</mail.report.industry.from>
 			<mail.report.industry.cc>${user.name}@localhost</mail.report.industry.cc>
 			<mail.report.industry.bcc></mail.report.industry.bcc>
-			
-			
+
+
 			<dictionary.site>GENERIC</dictionary.site>
 			<dictionary.bcm>mxCuBE</dictionary.bcm>
-			
+
 			<ispyb.authorisation.active>false</ispyb.authorisation.active>
-			
+
 			<ispyb.userportal.link>JSON</ispyb.userportal.link>
 			<ispyb.upload.folder.json>${ispyb.uploaded.root.folder}json/</ispyb.upload.folder.json>
 
@@ -666,10 +734,10 @@
 
 
 		</properties>
-  	</profile> 
-  	
+  	</profile>
+
   </profiles>
-	
+
 
 </project>
 

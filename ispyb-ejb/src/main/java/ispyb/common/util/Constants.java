@@ -1,19 +1,19 @@
 /*******************************************************************************
  * This file is part of ISPyB.
- * 
+ *
  * ISPyB is free software: you can redistribute it and/or modify
  * it under the terms of the GNU Lesser General Public License as published by
  * the Free Software Foundation, either version 3 of the License, or
  * (at your option) any later version.
- * 
+ *
  * ISPyB is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU Lesser General Public License for more details.
- * 
+ *
  * You should have received a copy of the GNU Lesser General Public License
  * along with ISPyB.  If not, see <http://www.gnu.org/licenses/>.
- * 
+ *
  * Contributors : S. Delageniere, R. Leal, L. Launer, K. Levik, S. Veyrier, P. Brenchereau, M. Bodin, A. De Maria Antolinos
  ******************************************************************************************************************************/
 package ispyb.common.util;
@@ -25,14 +25,14 @@ import java.util.Properties;
 
 /**
  * Constants class with constant attributes used in all application.
- * 
+ *
  * @author DELAGENI
  */
 public final class Constants {
 	private static Properties mProp = PropertyLoader.loadProperties("ISPyB");
 
 	public enum SITE {
-		SOLEIL, EMBL, ESRF, MAXIV, ALBA, GENERIC
+		SOLEIL, EMBL, ESRF, MAXIV, ALBA, SSRF, GENERIC
 	}
 
 	/*
@@ -53,7 +53,7 @@ public final class Constants {
 	public static final String ROLE_STORE = "Store";
 
 	public static final String ROLE_MANAGER = "Manager";
-	
+
 	public static final String ROLE_WS = "WebService";
 
 	// DLS #####
@@ -100,6 +100,8 @@ public final class Constants {
 
 	public static final String SITE_GENERIC = "GENERIC";
 
+	public static final String SITE_SSRF = "SSRF";
+
 	public static final boolean SITE_IS_ESRF() {
 		return getProperty(SITE_PROPERTY).equals(SITE_ESRF);
 	}
@@ -114,6 +116,9 @@ public final class Constants {
 
 	public static final boolean SITE_IS_SOLEIL() {
 		return getProperty(SITE_PROPERTY).equals(SITE_SOLEIL); // && DATABASE_IS_ORACLE(); //TODO
+	}
+	public static final boolean SITE_IS_SSRF() {
+		return getProperty(SITE_PROPERTY).equals(SITE_SSRF);
 	}
 
 	public static final boolean SITE_IS_GENERIC() {
@@ -136,6 +141,9 @@ public final class Constants {
         if (SITE_IS_ESRF()) {
             return SITE.ESRF;
         }
+		if (SITE_IS_SSRF()) {
+			return SITE.SSRF;
+		}
 		return SITE.GENERIC;
 	}
 
@@ -166,35 +174,35 @@ public final class Constants {
 	 */
 	public static final String MYSQL_ORACLE_CURRENT_DATE = (DATABASE_IS_MYSQL()) ? "NOW()"
 			: (DATABASE_IS_ORACLE()) ? "(select sysdate from dual)" : "";
-	
+
 	public static final String MYSQL_ORACLE_YESTERDAY = (DATABASE_IS_MYSQL()) ? "ADDDATE( NOW(), -1)"
 			: (DATABASE_IS_ORACLE()) ? "(sysdate -1)" : "";
 
 	public static final String SMIS_WS_URL = getProperty("userportal.webservices.url");
-	
+
 	public static final String USER_PORTAL_URL = getProperty("userportal.url");
-	
+
 	/*
 	 * Configuration properties
 	 */
 
 	public static final boolean isAuthorisationActive() {
 		String active = getProperty(AUTHORISATION_ACTIVE, "false");
-		if (active != null ) 
+		if (active != null )
 			return new Boolean(active).booleanValue() ;
 		return false;
 	}
 
 	public static final String AUTHORISATION_ACTIVE = "ISPyB.authorisation.active";
-	
+
 	public static final String ACCESS_DENIED = "Access not authorised.";
-	
+
 	public static final String DEPLOY_PROD = "prod" ;
 
 	/*
 	 * adminVar keys
 	 */
-	
+
 	public static final Integer UPDATE_DAILY_NB_DAYS_PK = 5;
 	public static final Integer UPDATE_PROPOSAL_NB_DAYS_WINDOW_PK = 6;
 
@@ -206,15 +214,15 @@ public final class Constants {
 	public static final String PROPOSAL_MX_BX = "MB";
 
 	public static final int PROPOSAL_BIOSAXS_EXPGROUP = 101;
-	
+
 	public static final int PROPOSAL_INDUSTRIAL_EXPGROUP = 106;
 
 	public static final int PROPOSAL_ROLLING_TYPE = 3;
-	
+
 	public static final int PROPOSAL_BAG_TYPE = 2;
 
 	public static final String PROPOSAL_BIOSAXS = "BX";
-	
+
 	public static final String PROPOSAL_OTHER = "OT";
 
 
@@ -232,15 +240,15 @@ public final class Constants {
 	public static final String LDAP_Employee_Resource = getProperty("ldap.employee.resource");
 
 	public static final String LDAP_people = getProperty("ldap.people");
-	
+
 	public static final String LDAP_Employee_Identifier = getProperty("ldap.attribute");
 
 	public static final String LDAP_base = SITE_IS_MAXIV() || SITE_IS_ALBA() ? getProperty("ldap.base") : "";
-	
+
 	public static final String LDAP_prefix = SITE_IS_MAXIV() || SITE_IS_ALBA() ? getProperty("ldap.principalDNPrefix") : "";
-	
+
 	public static final String LDAP_username = SITE_IS_MAXIV() ? getProperty("ldap.username") : "";
-	
+
 	public static final String LDAP_credential = SITE_IS_MAXIV() ? getProperty("ldap.credential") : "";
 
 	/*
@@ -262,7 +270,7 @@ public final class Constants {
 
 	/*
 	 * mailing
-	 */	
+	 */
 	public static final String MAIL_HOST = mProp.getProperty("mail.smtp.host");
 	public static final String MAIL_FROM = mProp.getProperty("mail.from");
 	public static final String MAIL_CC = mProp.getProperty("mail.cc");
@@ -271,14 +279,14 @@ public final class Constants {
 			: (SITE_IS_EMBL()) ? getProperty("mail.cc"): "";
 
 	public static final String MAIL_TO_SITE = (SITE_IS_ESRF()) ? getProperty("mail.to") : (SITE_IS_DLS()) ? getProperty("mail.to")
-			: (SITE_IS_MAXIV()) ? getProperty("mail.to") : (SITE_IS_SOLEIL()) ? getProperty("mail.to") 
+			: (SITE_IS_MAXIV()) ? getProperty("mail.to") : (SITE_IS_SOLEIL()) ? getProperty("mail.to")
 			: (SITE_IS_EMBL()) ? getProperty("mail.to") : "";
-			
+
 	public static final boolean IS_INDUSTRY_MAILING_IN_PROD() {
 				return getProperty("mail.report.industry").equals(DEPLOY_PROD);
 			}
 
-	
+
 	/*
 	 * phasing
 	 */
@@ -364,7 +372,7 @@ public final class Constants {
 	public static final String DEWAR_P13 = "P13";
 
 	public static final String DEWAR_P14 = "P14";
-	
+
 	public static final String DEWAR_PE2 = "PE2";
 
 	public static final String DEWAR_STORES_OUT = "STORES-OUT";
@@ -426,11 +434,11 @@ public final class Constants {
 	public static final String WORKFLOW_XRAYCENTERING = "XrayCentering";
 
 	public static final String WORKFLOW_MXPRESSO = "MXPressO";
-	
+
 	public static final String WORKFLOW_MXPRESSI = "MXPressI";
-	
+
 	public static final String WORKFLOW_MXPRESSM = "MXPressM";
-	
+
 	public static final String WORKFLOW_MXPRESSA = "MXPressA";
 
 	public static final String WORKFLOW_MXPRESSE = "MXPressE";
@@ -464,7 +472,7 @@ public final class Constants {
 
 	/* debug database connection. */
 	public static String DB_DEBUG = "debug";
-	
+
 	public static final String DB_DRIVER_NAME_VALUE = getProperty("database.driver");
 	public static final String DB_CONNECTION_URL_VALUE = getProperty("database.url");
 	public static final String DB_USER_NAME_VALUE = getProperty("database.user");
@@ -473,11 +481,11 @@ public final class Constants {
 	/* *************************************************************
 	 * file paths
 	 */
-	                                                     
+
 	public static final String DATA_PDB_FILEPATH_START = getProperty("ISPyB.uploaded.root.folder"); // Map file path starting by ...
 
 	public static final String DATA_XDS_INPUT_FILEPATH_START = getProperty("ISPyB.upload.folder.xds");
-	
+
 	public static final String REPROCESSING_SCRIPT_PATH = getProperty("ISPyB.reprocessing.script");
 	/*
 	 * image related constants There is a virtual directory called /data which has the same name as the inicial path of the images and
@@ -595,18 +603,18 @@ public final class Constants {
 	public static final boolean SITE_AUTHENTICATION_IS_LDAP() {
 		return getProperty("ISPyB.authentication.method").equals(SITE_AUTHENTICATION_METHOD_LDAP);
 	}
-	
+
 	public static final String SITE_USERPORTAL_LINK_TYPE = getProperty("userportal.link.type");
-	
+
 	public static final String SITE_USERPORTAL_LINK_JSON = "JSON";
-			
+
 	public static final String SITE_USERPORTAL_LINK_SMIS = "SMIS";
-	
+
 	public static final boolean SITE_USERPORTAL_LINK_IS_SMIS() {
 		return getProperty("userportal.link.type").equals(SITE_USERPORTAL_LINK_SMIS);
-		
+
 	}
-	
+
 	public static final String PATH_TO_UPLOAD_JSON = getProperty("ispyb.upload.folder.json");
 
 	public static final String AUTHORISATION_PROPOSALS_SOURCE = getProperty("ISPyB.authorisation.proposals.source");
@@ -798,15 +806,15 @@ public final class Constants {
 	public static final String PARCEL_TOOLBOX_TYPE = "Toolbox";
 
 	public static final String SHIPPING_CONTAINER_CAPACITY = getProperty("shipping.container.capacity");
-	
+
 	public static final String CONTAINER_TYPE_UNIPUCK = "Unipuck";
-	
+
 	public static final String CONTAINER_TYPE_SPINE = "Spinepuck";
 
 	/* delivery agents names */
 
 	public static final String SHIPPING_DELIVERY_AGENT_NAME_FEDEX = "Fedex";
-	
+
 	public static final String SHIPPING_DELIVERY_AGENT_FEDEX_ACCOUNT = getProperty("ispyb.shipping.fedex.account");
 
 	public static final String SHIPPING_DELIVERY_AGENT_NAME_TNT = "TNT";
@@ -857,7 +865,7 @@ public final class Constants {
 	 * sets of constants
 	 */
 	// for ESRF, it is replaced by ESRFBeamlineEnum
-	
+
 	public static final String[] BEAMLINE_LOCATION_DLS = { "i02", "i03", "i04", "i04-1", "i24" };
 
 	public static final String[] BEAMLINE_LOCATION_MAXIV = { "BioMAX", "MX" };
@@ -930,7 +938,7 @@ public final class Constants {
 	public static final String[] LOOP_TYPE = { "Nylon", "Litho Loop", "Micromount", "Other" };
 
 	/*
-	 * 
+	 *
 	 * constants used to identify pages from where actions are called
 	 */
 	public static final String PAGE_SAMPLE_CREATE_MENU = "/user/createSampleAction.do?reqCode=displayFromMenu";
@@ -969,9 +977,9 @@ public final class Constants {
 	/*
 	 * Upload
 	 */
-	
+
 	public static final String UPLOAD_PATH= mProp.getProperty("upload.path");
-	
+
 	public static final String TEMPLATE_RELATIVE_DIRECTORY_PATH = "/tmp/";
 
 	public static final String TEMPLATE_XLS_FILENAME = getProperty("shipment.upload.template");
@@ -1033,9 +1041,9 @@ public final class Constants {
 	public static final String TEMPLATE_FILE_TYPE_POPULATED_TEMPLATE_FROM_SHIPMENT = "populatedTemplateFromShipment";
 
 	public static final String TEMPLATE_FILE_TYPE_EXPORT_SHIPPING = "exportShipping";
-	
+
 	public static final String BZIP2_PATH_W = mProp.getProperty("bzip2.path.windows");
-	
+
 	public static final String BZIP2_PATH_OUT = mProp.getProperty("bzip2.outputFilePath");
 
 	public static final String BZIP2_PATH = mProp.getProperty("bzip2.path");
@@ -1055,14 +1063,14 @@ public final class Constants {
 	/*
 	 * Parcel labels
 	 */
-	
+
 	public static final String PATH_TO_PDF_TEMPLATES = getProperty("ispyb.upload.folder.pdf");
-	
+
 	/**
 	 * PDF template used for parcel labels
 	 */
 	public static final String TEMPLATE_PDF_PARCEL_LABELS_FILENAME = getProperty("dewar.label.template");
-	
+
 	public static final String TEMPLATE_PDF_PARCEL_LABELS_PYARCH_PATH = PATH_TO_PDF_TEMPLATES
 			+ TEMPLATE_PDF_PARCEL_LABELS_FILENAME;
 
@@ -1072,12 +1080,12 @@ public final class Constants {
 	/**
 	 * PDF template used for parcel labels, with the World Courier checklist
 	 */
-	
+
 	public static final String TEMPLATE_PDF_PARCEL_LABELS_WORLDCOURIER_FILENAME = getProperty("dewar.label.template.worldCourier");
 
 	public static final String TEMPLATE_PDF_PARCEL_LABELS_WORLDCOURIER_RELATIVE_PATH = TEMPLATE_RELATIVE_DIRECTORY_PATH
 			+ TEMPLATE_PDF_PARCEL_LABELS_WORLDCOURIER_FILENAME;
-	
+
 	public static final String TEMPLATE_PDF_PARCEL_LABELS_WORLDCOURIER_PYARCH_PATH = PATH_TO_PDF_TEMPLATES
 			+ TEMPLATE_PDF_PARCEL_LABELS_WORLDCOURIER_FILENAME;
 
@@ -1105,9 +1113,9 @@ public final class Constants {
 	public static final int SC_BASKET_CAPACITY = 5;
 
 	public static final int BASKET_SAMPLE_CAPACITY = Integer.valueOf(getProperty("samplechanger.container.capacity"));
-	
+
 	public static final int SPINE_SAMPLE_CAPACITY = 10;
-	
+
 	public static final int UNIPUCK_SAMPLE_CAPACITY = 16;
 
 	public static final Double SILLY_NUMBER = new Double(-9999);// used to display N/A instead of no value from MXCube
@@ -1228,7 +1236,7 @@ public final class Constants {
 
 	/**
 	 * returns true if the specified server is the server in the production environment
-	 * 
+	 *
 	 * @param serverName
 	 * @return
 	 */
@@ -1314,7 +1322,7 @@ public final class Constants {
 	public static final String DEFAULT_SCIENTIST_FIRSTNAME = "WebService";
 
 	public static final String DEFAULT_SCIENTIST_LABO = "SMIS";
-	
+
 	public static final String DEFAULT_TEST_PROPOSAL_PK = Constants.getProperty("userportal.test.proposal.pk");
 
 	public static String getDummyFamilyName() {
@@ -1328,15 +1336,15 @@ public final class Constants {
 	/*
 	 * Functions
 	 */
-	
+
 	public final static String getUserSmisLoginName() {
 		return PropertyLoader.loadProperties("ISPyB").getProperty("smis.ws.username");
 	}
-	
+
 	public final static String getUserSmisPassword() {
 		return PropertyLoader.loadProperties("ISPyB").getProperty("smis.ws.password");
 	}
-			
+
 	public static String getProperty(String propertyName) {
 		return mProp.getProperty(propertyName);
 	}
@@ -1346,14 +1354,14 @@ public final class Constants {
 		return (val == null) ? defaultValue : val;
 	}
 
-	
-	public static Properties getProperties() {		
+
+	public static Properties getProperties() {
 		return mProp;
 	}
-	
 
-	public static Properties getPropertiesNew() {	
-		
+
+	public static Properties getPropertiesNew() {
+
 	String resourceName = "ISPyB.properties"; // could also be a constant
 	ClassLoader loader = Thread.currentThread().getContextClassLoader();
 	Properties props = new Properties();
@@ -1362,9 +1370,9 @@ public final class Constants {
 	} catch (IOException e) {
 		e.printStackTrace();
 	}
-	
+
 	return props;
 	}
 
-	
+
 }
