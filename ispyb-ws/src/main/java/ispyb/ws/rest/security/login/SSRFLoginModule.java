@@ -16,7 +16,7 @@ public class SSRFLoginModule {
 	  private	static String groupCtxDN = "ou=Group,dc=ssrf,dc=localhost";
 	  private	static String principalDNPrefix = "uid=";
 	  private	static String groupAttributeID = "cn";
-	  private	static String server = "ldap://192.168.50.51:389/";
+	  private	static String server = "ldap://10.30.61.223:389/";
 
 
 	protected static Properties getConnectionProperties(String username, String password){

@@ -18,7 +18,7 @@ public class LoginModule {
 	  private	static String groupCtxDN = "ou=Pxwebgroups,dc=esrf,dc=fr";
 	  private	static String principalDNPrefix = "uid=";
 	  private	static String groupAttributeID = "cn";
-	  private	static String server = "ldap://ldap.esrf.fr:389/";
+	  private	static String server = "ldap://ssrf.localhost:389/";
 
 
 	protected static Properties getConnectionProperties(String username, String password){
@@ -36,9 +36,9 @@ public class LoginModule {
 		env.put("java.naming.security.authentication", "simple");
 		env.put("java.naming.security.credentials", password);
 		return env;
-		
+
 	}
-	
+
 	protected static String getFilter(String username){
 		String userDN = principalDNPrefix + username + principalDNSuffix;
 		return new StringBuffer().append("(&")
@@ -46,14 +46,14 @@ public class LoginModule {
 				.append("(" + groupUniqueMemberName + "=").append(userDN)
 				.append(")").append(")").toString();
 	}
-	
+
 	public static List<String> authenticate(String username, String password)
 			throws NamingException {
-		
+
 		List<String> myRoles = new ArrayList<String>();
-		
+
 		InitialLdapContext ctx = new InitialLdapContext(getConnectionProperties(username, password), null);
-		
+
 		// Set up search constraints
 		SearchControls cons = new SearchControls();
 		cons.setSearchScope(SearchControls.SUBTREE_SCOPE);

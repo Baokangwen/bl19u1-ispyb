@@ -23,7 +23,7 @@ public class LdapConnection {
 
 	private static final String LDAP_Employee_Identifier = "uid";
 
-	private static final String LDAP_Employee_Resource = "ldap://ldap.esrf.fr:389/";
+	private static final String LDAP_Employee_Resource = "ldap://ssrf.localhost:389/";
 
 	private static final String LDAP_people = "ou=people,dc=esrf,dc=fr";
 
@@ -32,7 +32,7 @@ public class LdapConnection {
 	private static final String LDAP_people_AllEmployeefilter = "persCategory=S";
 
 	private static final String LDAP_people_AllOnSitefilter = "(&amp;(objectClass=esrfPerson)  (!(persCategory=B)) )";
-	
+
 	/**
 	 * @param intMat
 	 * @return

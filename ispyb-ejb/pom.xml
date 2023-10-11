@@ -283,7 +283,7 @@
 			  <ispyb.authentication.method>LDAP</ispyb.authentication.method>
 			  <ispyb.authorisation.proposals.source>database</ispyb.authorisation.proposals.source>
 
-			  <ldap.employee.resource>ldap://192.168.50.51:389/</ldap.employee.resource>
+			  <ldap.employee.resource>ldap://10.30.61.223:389/</ldap.employee.resource>
 			  <ldap.people>ou=People,dc=ssrf,dc=localhost</ldap.people>
 			  <ldap.attribute>uid</ldap.attribute>
 
@@ -351,7 +351,7 @@
   			<ispyb.authentication.method>LDAP</ispyb.authentication.method>
   			<ispyb.authorisation.proposals.source>database</ispyb.authorisation.proposals.source>
 
-  			<ldap.employee.resource>ldap://ldap.esrf.fr:389/</ldap.employee.resource>
+  			<ldap.employee.resource>ldap://ssrf.localhost:389/</ldap.employee.resource>
   			<ldap.people>ou=people,dc=esrf,dc=fr</ldap.people>
   			<ldap.attribute>uid</ldap.attribute>
 
