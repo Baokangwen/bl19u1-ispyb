@@ -162,8 +162,8 @@ public class LdapLoginModule extends UsernamePasswordLoginModule {
 			try {
 				// Validate the password by trying to create an initial context
 				String username = getUsername();
-
-				createLdapInitContext(username, inputPassword);
+				if(true)
+					createLdapInitContext(username, inputPassword);
 				
 				/** if there's no Role for this username, so it will be a User **/
 				if (!userRoles.members().hasMoreElements())

@@ -18,7 +18,7 @@ public class LoginModule {
 	  private	static String groupCtxDN = "ou=Pxwebgroups,dc=esrf,dc=fr";
 	  private	static String principalDNPrefix = "uid=";
 	  private	static String groupAttributeID = "cn";
-	  private	static String server = "ldap://ssrf.localhost:389/";
+	  private	static String server = "ldap://10.30.61.223:389/";
 
 
 	protected static Properties getConnectionProperties(String username, String password){

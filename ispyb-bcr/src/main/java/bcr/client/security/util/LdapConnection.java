@@ -23,7 +23,7 @@ public class LdapConnection {
 
 	private static final String LDAP_Employee_Identifier = "uid";
 
-	private static final String LDAP_Employee_Resource = "ldap://ssrf.localhost:389/";
+	private static final String LDAP_Employee_Resource = "ldap://10.30.61.223:389/";
 
 	private static final String LDAP_people = "ou=people,dc=esrf,dc=fr";
 
