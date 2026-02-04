@@ -78,7 +78,7 @@ public class AuthenticationRestWebService extends RestWebService {
 					case "SSRF":
 						roles = SSRFLoginModule.authenticate(login, password);
 						siteId = LdapConnection.findByUniqueIdentifier(login).getSiteNumber();
-						logger.info(String.format("Login: %s siteId: %s", login, siteId));
+						logger.info(String.format("SSRF Login: %s, roles: %s, siteId: %s", login, roles, siteId));
 						break;
 					case "EMBL":
 						roles = EMBLLoginModule.authenticate(login, password);
