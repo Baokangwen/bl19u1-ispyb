@@ -12,18 +12,18 @@ import java.util.Properties;
 
 public class SSRFLoginModule {
 	  private	static String groupUniqueMemberName = "uniqueMember";
-	  private	static String principalDNSuffix = ",ou=People,dc=ssrf,dc=localhost";
-	  private	static String groupCtxDN = "ou=Group,dc=ssrf,dc=localhost";
+	  private	static String principalDNSuffix = ",ou=people,dc=beamline,dc=local";
+	  private	static String groupCtxDN = "ou=groups,dc=beamline,dc=local";
 	  private	static String principalDNPrefix = "uid=";
 	  private	static String groupAttributeID = "cn";
-	  private	static String server = "ldap://10.30.61.223:389/";
+	  private	static String server = "ldap://10.30.61.223:3890/";
 
 
 	protected static Properties getConnectionProperties(String username, String password){
 		Properties env = new Properties();
 		env.put("java.naming.factory.initial", "com.sun.jndi.ldap.LdapCtxFactory");
 		env.put("principalDNPrefix", principalDNPrefix);
-		env.put("java.naming.security.principal", "uid=" + username + ",ou=People,dc=ssrf,dc=localhost");
+		env.put("java.naming.security.principal", "uid=" + username + ",ou=people,dc=beamline,dc=local");
 		env.put("groupAttributeID", groupAttributeID);
 		env.put("groupCtxDN", groupCtxDN);
 		env.put("principalDNSuffix", principalDNSuffix);
