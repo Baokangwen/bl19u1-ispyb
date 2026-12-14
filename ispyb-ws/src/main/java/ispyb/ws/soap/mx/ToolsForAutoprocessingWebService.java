@@ -120,9 +120,9 @@ import com.google.gson.reflect.TypeToken;
 @WebService(name = "ToolsForAutoprocessingWebService", serviceName = "ispybWS", targetNamespace = "http://ispyb.ejb3.webservices.autoproc")
 @SOAPBinding(style = Style.DOCUMENT, use = SOAPBinding.Use.LITERAL, parameterStyle = SOAPBinding.ParameterStyle.WRAPPED)
 @Stateless
-@RolesAllowed({ "WebService", "User", "Industrial"}) // allow special access roles
+@RolesAllowed({ "WebService", "User", "Industrial" }) // allow special access roles
 @SecurityDomain("ispyb")
-@WebContext(authMethod="BASIC",  secureWSDLAccess=false, transportGuarantee="NONE")
+@WebContext(authMethod = "BASIC", secureWSDLAccess = false, transportGuarantee = "NONE")
 public class ToolsForAutoprocessingWebService {
 	private final static Logger LOG = Logger.getLogger(ToolsForAutoprocessingWebService.class);
 
@@ -134,10 +134,10 @@ public class ToolsForAutoprocessingWebService {
 
 	@WebMethod(operationName = "echo")
 	@WebResult(name = "echo")
-	public String echo(){
+	public String echo() {
 		return "echo from server...";
 	}
-	
+
 	private Integer storeOrUpdateAutoProcValue(AutoProcWS3VO vo) throws Exception {
 		try {
 			LOG.debug("storeOrUpdateAutoProcValue");
@@ -244,19 +244,18 @@ public class ToolsForAutoprocessingWebService {
 	@WebResult(name = "autoProcScalingId")
 	public Integer storeOrUpdateAutoProcScaling(Integer autoProcScalingId,
 			@WebParam(name = "autoProcId") Integer autoProcId, @WebParam(name = "recordTimeStamp") Date recordTimeStamp,
-			@WebParam(name = "resolutionEllipsoidAxis11") Float resolutionEllipsoidAxis11, 
+			@WebParam(name = "resolutionEllipsoidAxis11") Float resolutionEllipsoidAxis11,
 			@WebParam(name = "resolutionEllipsoidAxis12") Float resolutionEllipsoidAxis12,
 			@WebParam(name = "resolutionEllipsoidAxis13") Float resolutionEllipsoidAxis13,
-			@WebParam(name = "resolutionEllipsoidAxis21") Float resolutionEllipsoidAxis21, 
+			@WebParam(name = "resolutionEllipsoidAxis21") Float resolutionEllipsoidAxis21,
 			@WebParam(name = "resolutionEllipsoidAxis22") Float resolutionEllipsoidAxis22,
 			@WebParam(name = "resolutionEllipsoidAxis23") Float resolutionEllipsoidAxis23,
-			@WebParam(name = "resolutionEllipsoidAxis31") Float resolutionEllipsoidAxis31, 
+			@WebParam(name = "resolutionEllipsoidAxis31") Float resolutionEllipsoidAxis31,
 			@WebParam(name = "resolutionEllipsoidAxis32") Float resolutionEllipsoidAxis32,
 			@WebParam(name = "resolutionEllipsoidAxis33") Float resolutionEllipsoidAxis33,
-			@WebParam(name = "resolutionEllipsoidValue1") Float resolutionEllipsoidValue1, 
+			@WebParam(name = "resolutionEllipsoidValue1") Float resolutionEllipsoidValue1,
 			@WebParam(name = "resolutionEllipsoidValue2") Float resolutionEllipsoidValue2,
-			@WebParam(name = "resolutionEllipsoidValue3") Float resolutionEllipsoidValue3			
-			)
+			@WebParam(name = "resolutionEllipsoidValue3") Float resolutionEllipsoidValue3)
 			throws Exception {
 		AutoProcScalingWS3VO vo = new AutoProcScalingWS3VO(autoProcScalingId, autoProcId, recordTimeStamp,
 				resolutionEllipsoidAxis11, resolutionEllipsoidAxis12, resolutionEllipsoidAxis13,
@@ -386,30 +385,31 @@ public class ToolsForAutoprocessingWebService {
 			@WebParam(name = "fractionalPartialBias") Float fractionalPartialBias,
 			@WebParam(name = "nTotalObservations") Integer nTotalObservations,
 			@WebParam(name = "nTotalUniqueObservations") Integer nTotalUniqueObservations,
-			@WebParam(name = "meanIoverSigI") Float meanIoverSigI, 
+			@WebParam(name = "meanIoverSigI") Float meanIoverSigI,
 			@WebParam(name = "completeness") Float completeness,
 			@WebParam(name = "multiplicity") Float multiplicity,
 			@WebParam(name = "anomalousCompleteness") Float anomalousCompleteness,
 			@WebParam(name = "anomalousMultiplicity") Float anomalousMultiplicity,
 			@WebParam(name = "recordTimeStamp") Date recordTimeStamp, @WebParam(name = "anomalous") Boolean anomalous,
-			@WebParam(name = "autoProcScalingId") Integer autoProcScalingId, 
+			@WebParam(name = "autoProcScalingId") Integer autoProcScalingId,
 			@WebParam(name = "ccHalf") Float ccHalf,
 			@WebParam(name = "sigAno") Float sigAno,
 			@WebParam(name = "ccAno") Float ccAno,
-			@WebParam(name = "isa") Float isa, 
+			@WebParam(name = "isa") Float isa,
 			@WebParam(name = "completenessSpherical") Float completenessSpherical,
-			@WebParam(name = "anomalousCompletenessSpherical") Float anomalousCompletenessSpherical, 
+			@WebParam(name = "anomalousCompletenessSpherical") Float anomalousCompletenessSpherical,
 			@WebParam(name = "completenessEllipsoidal") Float completenessEllipsoidal,
 			@WebParam(name = "anomalousCompletenessEllipsoidal") Float anomalousCompletenessEllipsoidal)
 			throws Exception {
 		LOG.info("storeOrUpdateAutoProcScalingStatistics");
-		
+
 		AutoProcScalingStatisticsWS3VO vo = new AutoProcScalingStatisticsWS3VO(null, autoProcScalingId,
 				scalingStatisticsType, comments, resolutionLimitLow, resolutionLimitHigh, rmerge,
 				rmeasWithinIplusIminus, rmeasAllIplusIminus, rpimWithinIplusIminus, rpimAllIplusIminus,
 				fractionalPartialBias, nTotalObservations, nTotalUniqueObservations, meanIoverSigI, completeness,
-				multiplicity, anomalousCompleteness, anomalousMultiplicity, recordTimeStamp, anomalous, ccHalf, sigAno, ccAno, isa
-				, completenessSpherical, anomalousCompletenessSpherical,  completenessEllipsoidal, anomalousCompletenessEllipsoidal);
+				multiplicity, anomalousCompleteness, anomalousMultiplicity, recordTimeStamp, anomalous, ccHalf, sigAno, ccAno,
+				isa, completenessSpherical, anomalousCompletenessSpherical, completenessEllipsoidal,
+				anomalousCompletenessEllipsoidal);
 		return storeOrUpdateAutoProcScalingStatisticValue(vo);
 	}
 
@@ -425,7 +425,8 @@ public class ToolsForAutoprocessingWebService {
 			}
 			// autoProcProgramId can be null
 			// if (vo.getAutoProcProgramId() == null) {
-			// LOG.debug("WS PB : autoProcProgramId is null , could not create autoProcIntegration");
+			// LOG.debug("WS PB : autoProcProgramId is null , could not create
+			// autoProcIntegration");
 			// return errorCodeFK;
 			// }
 			AutoProcIntegration3VO autoProcIntegrationValue = null;
@@ -511,9 +512,9 @@ public class ToolsForAutoprocessingWebService {
 				LOG.debug("WS PB : autoProcProgramId is null , could not create autoProcProgramAttachment");
 				return errorCodeFK;
 			}
-			
-			//default fileType: Result
-			if (vo.getFileType() == null || vo.getFileType().trim().equals("")){
+
+			// default fileType: Result
+			if (vo.getFileType() == null || vo.getFileType().trim().equals("")) {
 				vo.setFileType(Constants.AUTOPROC_ATTACHMENT_DEFAULT_FILETYPE);
 			}
 			Integer autoProcProgramAttachmentId = vo.getAutoProcProgramAttachmentId();
@@ -688,8 +689,8 @@ public class ToolsForAutoprocessingWebService {
 			@WebParam(name = "pctSaturationTop50peaks") Float pctSaturationTop50peaks,
 			@WebParam(name = "inResolutionOvrlSpots") Integer inResolutionOvrlSpots,
 			@WebParam(name = "binPopCutOffMethod2res") Float binPopCutOffMethod2res,
-			@WebParam(name = "recordTimeStamp") Date recordTimeStamp, 
-			@WebParam(name = "totalIntegratedSignal") Double totalIntegratedSignal, 
+			@WebParam(name = "recordTimeStamp") Date recordTimeStamp,
+			@WebParam(name = "totalIntegratedSignal") Double totalIntegratedSignal,
 			@WebParam(name = "dozor_score") Double dozor_score) throws Exception {
 		try {
 			if (autoProcProgramId == null || autoProcProgramId == 0)
@@ -700,14 +701,14 @@ public class ToolsForAutoprocessingWebService {
 				List<Image3VO> listImg = imageService.findFiltered(fileLocation, fileName);
 				if (listImg != null && listImg.size() > 0)
 					imageId = listImg.get(0).getImageId();
-				else{
-					// try to add or remove the last  / -- it seems that there is no rule  with this.
-					if (fileLocation != null && fileLocation.length()> 1){
-						char lastCharact = fileLocation.charAt(fileLocation.length() -1);
-						if (lastCharact == '/'){
-							listImg = imageService.findFiltered(fileLocation.substring(0, fileLocation.length()-1), fileName);
-						}else{
-							listImg = imageService.findFiltered(fileLocation+"/", fileName);
+				else {
+					// try to add or remove the last / -- it seems that there is no rule with this.
+					if (fileLocation != null && fileLocation.length() > 1) {
+						char lastCharact = fileLocation.charAt(fileLocation.length() - 1);
+						if (lastCharact == '/') {
+							listImg = imageService.findFiltered(fileLocation.substring(0, fileLocation.length() - 1), fileName);
+						} else {
+							listImg = imageService.findFiltered(fileLocation + "/", fileName);
 						}
 						if (listImg != null && listImg.size() > 0)
 							imageId = listImg.get(0).getImageId();
@@ -733,15 +734,16 @@ public class ToolsForAutoprocessingWebService {
 					+ ", " + fileName + ", " + imageId + ", " + autoProcProgramId + ", " + spotTotal + ", "
 					+ inResTotal + ", " + goodBraggCandidates + ", " + iceRings + ", " + method1res + ", " + method2res
 					+ ", " + maxUnitCell + ", " + pctSaturationTop50peaks + ", " + inResolutionOvrlSpots + ", "
-					+ binPopCutOffMethod2res + ", " + totalIntegratedSignal + ", " +dozor_score + ", " +recordTimeStamp);
+					+ binPopCutOffMethod2res + ", " + totalIntegratedSignal + ", " + dozor_score + ", " + recordTimeStamp);
 			throw e;
 		}
 
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "imageQualityIndicatorsId")
-	public Integer storeOrUpdateImageQualityIndicatorsForFileName(@WebParam(name = "fileLocation") java.lang.String fileLocation,
+	public Integer storeOrUpdateImageQualityIndicatorsForFileName(
+			@WebParam(name = "fileLocation") java.lang.String fileLocation,
 			@WebParam(name = "fileName") java.lang.String fileName, @WebParam(name = "imageId") Integer imageId,
 			@WebParam(name = "autoProcProgramId") Integer autoProcProgramId,
 			@WebParam(name = "spotTotal") Integer spotTotal, @WebParam(name = "inResTotal") Integer inResTotal,
@@ -751,7 +753,7 @@ public class ToolsForAutoprocessingWebService {
 			@WebParam(name = "pctSaturationTop50Peaks") Float pctSaturationTop50Peaks,
 			@WebParam(name = "inResolutionOvrlSpots") Integer inResolutionOvrlSpots,
 			@WebParam(name = "binPopCutOffMethod2Res") Float binPopCutOffMethod2Res,
-			@WebParam(name = "totalIntegratedSignal") Double totalIntegratedSignal, 
+			@WebParam(name = "totalIntegratedSignal") Double totalIntegratedSignal,
 			@WebParam(name = "dozor_score") Double dozor_score) throws Exception {
 		try {
 			if (autoProcProgramId == null || autoProcProgramId == 0)
@@ -763,14 +765,14 @@ public class ToolsForAutoprocessingWebService {
 				List<Image3VO> listImg = imageService.findFiltered(fileLocation, fileName);
 				if (listImg != null && listImg.size() > 0)
 					imageId = listImg.get(0).getImageId();
-				else{
-					// try to add or remove the last  / -- it seems that there is no rule  with this.
-					if (fileLocation != null && fileLocation.length()> 1){
-						char lastCharact = fileLocation.charAt(fileLocation.length() -1);
-						if (lastCharact == '/'){
-							listImg = imageService.findFiltered(fileLocation.substring(0, fileLocation.length()-1), fileName);
-						}else{
-							listImg = imageService.findFiltered(fileLocation+"/", fileName);
+				else {
+					// try to add or remove the last / -- it seems that there is no rule with this.
+					if (fileLocation != null && fileLocation.length() > 1) {
+						char lastCharact = fileLocation.charAt(fileLocation.length() - 1);
+						if (lastCharact == '/') {
+							listImg = imageService.findFiltered(fileLocation.substring(0, fileLocation.length() - 1), fileName);
+						} else {
+							listImg = imageService.findFiltered(fileLocation + "/", fileName);
 						}
 						if (listImg != null && listImg.size() > 0)
 							imageId = listImg.get(0).getImageId();
@@ -778,7 +780,8 @@ public class ToolsForAutoprocessingWebService {
 				}
 			}
 			if (imageId == null) {
-				LOG.debug("WS PB : ImageId is null , could not create ImageQualityIndicators "+fileLocation+", "+fileName);
+				LOG.debug(
+						"WS PB : ImageId is null , could not create ImageQualityIndicators " + fileLocation + ", " + fileName);
 				return errorCodeFK;
 			}
 
@@ -786,12 +789,13 @@ public class ToolsForAutoprocessingWebService {
 				LOG.debug("WS PB : autoProcProgramId is null , could not create ImageQualityIndicators");
 				return errorCodeFK;
 			}
-			
+
 			Integer imageQualityIndicatorsId = null;
-			ImageQualityIndicators3Service imageQualityIndicatorsService = (ImageQualityIndicators3Service) ejb3ServiceLocator.getLocalService(ImageQualityIndicators3Service.class);
+			ImageQualityIndicators3Service imageQualityIndicatorsService = (ImageQualityIndicators3Service) ejb3ServiceLocator
+					.getLocalService(ImageQualityIndicators3Service.class);
 
 			List<ImageQualityIndicators3VO> listImgQualityInd = imageQualityIndicatorsService.findByImageId(imageId);
-			if (listImgQualityInd != null && listImgQualityInd.size() > 0){
+			if (listImgQualityInd != null && listImgQualityInd.size() > 0) {
 				imageQualityIndicatorsId = listImgQualityInd.get(0).getImageQualityIndicatorsId();
 			}
 
@@ -809,7 +813,7 @@ public class ToolsForAutoprocessingWebService {
 					+ ", " + fileName + ", " + imageId + ", " + autoProcProgramId + ", " + spotTotal + ", "
 					+ inResTotal + ", " + goodBraggCandidates + ", " + iceRings + ", " + method1Res + ", " + method2Res
 					+ ", " + maxUnitCell + ", " + pctSaturationTop50Peaks + ", " + inResolutionOvrlSpots + ", "
-					+ binPopCutOffMethod2Res + ", " + totalIntegratedSignal+ ", " + dozor_score);
+					+ binPopCutOffMethod2Res + ", " + totalIntegratedSignal + ", " + dozor_score);
 			throw e;
 		}
 
@@ -818,7 +822,8 @@ public class ToolsForAutoprocessingWebService {
 	private Integer storeImageQualityIndicatorsForImageId(Integer imageId, Integer autoProcProgramId,
 			Integer spotTotal, Integer inResTotal, Integer goodBraggCandidates, Integer iceRings, Float method1res,
 			Float method2res, Float maxUnitCell, Float pctSaturationTop50peaks, Integer inResolutionOvrlSpots,
-			Float binPopCutOffMethod2res, Double totalIntegratedSignal, Double dozor_score, Date recordTimeStamp) throws Exception {
+			Float binPopCutOffMethod2res, Double totalIntegratedSignal, Double dozor_score, Date recordTimeStamp)
+			throws Exception {
 
 		try {
 			if (autoProcProgramId == null || autoProcProgramId == 0)
@@ -851,7 +856,7 @@ public class ToolsForAutoprocessingWebService {
 					+ imageId + ", " + autoProcProgramId + ", " + spotTotal + ", " + inResTotal + ", "
 					+ goodBraggCandidates + ", " + iceRings + ", " + method1res + ", " + method2res + ", "
 					+ maxUnitCell + ", " + pctSaturationTop50peaks + ", " + inResolutionOvrlSpots + ", "
-					+ binPopCutOffMethod2res + ", " + totalIntegratedSignal + ", " +dozor_score + ", " +recordTimeStamp);
+					+ binPopCutOffMethod2res + ", " + totalIntegratedSignal + ", " + dozor_score + ", " + recordTimeStamp);
 			throw e;
 		}
 	}
@@ -868,7 +873,6 @@ public class ToolsForAutoprocessingWebService {
 		return storeOrUpdateAutoProcStatusValue(vo);
 	}
 
-	
 	private Integer storeOrUpdateAutoProcStatusValue(AutoProcStatusWS3VO vo) throws Exception {
 		try {
 			LOG.debug("storeOrUpdateAutoProcStatusValue");
@@ -917,7 +921,6 @@ public class ToolsForAutoprocessingWebService {
 		}
 	}
 
-	
 	@WebMethod
 	@WebResult(name = "phasingProgramRunId")
 	public Integer storeOrUpdatePhasingProgramRun(PhasingProgramRun3VO vo) throws Exception {
@@ -960,7 +963,7 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "phasingAnalysisId")
 	public Integer storeOrUpdatePhasingAnalysis(PhasingAnalysis3VO vo) throws Exception {
@@ -969,9 +972,9 @@ public class ToolsForAutoprocessingWebService {
 			if (vo == null)
 				return null;
 
-			
 			PhasingAnalysis3VO phasingAnalysisValue = null;
-			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator.getLocalService(PhasingAnalysis3Service.class);
+			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator
+					.getLocalService(PhasingAnalysis3Service.class);
 
 			Integer phasingAnalysisId = vo.getPhasingAnalysisId();
 			if (vo.getPhasingAnalysisId() == null || vo.getPhasingAnalysisId() == 0) {
@@ -993,7 +996,7 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "preparePhasingDataId")
 	public Integer storeOrUpdatePreparePhasingData(PreparePhasingDataWS3VO vo) throws Exception {
@@ -1010,9 +1013,10 @@ public class ToolsForAutoprocessingWebService {
 				LOG.debug("WS PB : PhasingAnalysisId is null , could not create preparePhasingData");
 				return errorCodeFK;
 			}
-			
+
 			PreparePhasingData3VO preparePhasingDataValue = null;
-			PreparePhasingData3Service preparePhasingDataService = (PreparePhasingData3Service) ejb3ServiceLocator.getLocalService(PreparePhasingData3Service.class);
+			PreparePhasingData3Service preparePhasingDataService = (PreparePhasingData3Service) ejb3ServiceLocator
+					.getLocalService(PreparePhasingData3Service.class);
 
 			Integer preparePhasingDataId = vo.getPreparePhasingDataId();
 			if (vo.getPreparePhasingDataId() == null || vo.getPreparePhasingDataId() == 0) {
@@ -1020,15 +1024,18 @@ public class ToolsForAutoprocessingWebService {
 			}
 
 			PreparePhasingData3VO preparePhasingDataVO = new PreparePhasingData3VO();
-			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator.getLocalService(PhasingAnalysis3Service.class);
+			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator
+					.getLocalService(PhasingAnalysis3Service.class);
 			PhasingAnalysis3VO phasingAnalysisVO = null;
 			if (vo.getPhasingAnalysisId() != null && vo.getPhasingAnalysisId() > 0)
 				phasingAnalysisVO = phasingAnalysisService.findByPk(vo.getPhasingAnalysisId());
-			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator.getLocalService(PhasingProgramRun3Service.class);
+			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator
+					.getLocalService(PhasingProgramRun3Service.class);
 			PhasingProgramRun3VO phasingProgramRunVO = null;
 			if (vo.getPhasingProgramRunId() != null && vo.getPhasingProgramRunId() > 0)
 				phasingProgramRunVO = phasingProgramRunService.findByPk(vo.getPhasingProgramRunId(), false);
-			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator.getLocalService(SpaceGroup3Service.class);
+			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator
+					.getLocalService(SpaceGroup3Service.class);
 			SpaceGroup3VO spaceGroupVO = null;
 			if (vo.getSpaceGroupId() != null && vo.getSpaceGroupId() > 0)
 				spaceGroupVO = spaceGroupService.findByPk(vo.getSpaceGroupId());
@@ -1052,7 +1059,7 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "substructureDeterminationId")
 	public Integer storeOrUpdateSubstructureDetermination(SubstructureDeterminationWS3VO vo) throws Exception {
@@ -1069,9 +1076,10 @@ public class ToolsForAutoprocessingWebService {
 				LOG.debug("WS PB : PhasingAnalysisId is null , could not create substructureDetermination");
 				return errorCodeFK;
 			}
-			
+
 			SubstructureDetermination3VO substructureDeterminationValue = null;
-			SubstructureDetermination3Service substructureDeterminationService = (SubstructureDetermination3Service) ejb3ServiceLocator.getLocalService(SubstructureDetermination3Service.class);
+			SubstructureDetermination3Service substructureDeterminationService = (SubstructureDetermination3Service) ejb3ServiceLocator
+					.getLocalService(SubstructureDetermination3Service.class);
 
 			Integer substructureDeterminationId = vo.getSubstructureDeterminationId();
 			if (vo.getSubstructureDeterminationId() == null || vo.getSubstructureDeterminationId() == 0) {
@@ -1079,15 +1087,18 @@ public class ToolsForAutoprocessingWebService {
 			}
 
 			SubstructureDetermination3VO substructureDeterminationVO = new SubstructureDetermination3VO();
-			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator.getLocalService(PhasingAnalysis3Service.class);
+			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator
+					.getLocalService(PhasingAnalysis3Service.class);
 			PhasingAnalysis3VO phasingAnalysisVO = null;
 			if (vo.getPhasingAnalysisId() != null && vo.getPhasingAnalysisId() > 0)
 				phasingAnalysisVO = phasingAnalysisService.findByPk(vo.getPhasingAnalysisId());
-			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator.getLocalService(PhasingProgramRun3Service.class);
+			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator
+					.getLocalService(PhasingProgramRun3Service.class);
 			PhasingProgramRun3VO phasingProgramRunVO = null;
 			if (vo.getPhasingProgramRunId() != null && vo.getPhasingProgramRunId() > 0)
 				phasingProgramRunVO = phasingProgramRunService.findByPk(vo.getPhasingProgramRunId(), false);
-			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator.getLocalService(SpaceGroup3Service.class);
+			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator
+					.getLocalService(SpaceGroup3Service.class);
 			SpaceGroup3VO spaceGroupVO = null;
 			if (vo.getSpaceGroupId() != null && vo.getSpaceGroupId() > 0)
 				spaceGroupVO = spaceGroupService.findByPk(vo.getSpaceGroupId());
@@ -1103,7 +1114,8 @@ public class ToolsForAutoprocessingWebService {
 			} else {
 				substructureDeterminationValue = substructureDeterminationService.update(substructureDeterminationVO);
 			}
-			LOG.debug("storeOrUpdateSubstructureDetermination " + substructureDeterminationValue.getSubstructureDeterminationId());
+			LOG.debug(
+					"storeOrUpdateSubstructureDetermination " + substructureDeterminationValue.getSubstructureDeterminationId());
 			return substructureDeterminationValue.getSubstructureDeterminationId();
 		} catch (Exception e) {
 			LOG.error("WS ERROR: storeOrUpdateSubstructureDetermination - " + StringUtils.getCurrentDate() + " - "
@@ -1111,7 +1123,7 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "phasingId")
 	public Integer storeOrUpdatePhasing(PhasingWS3VO vo) throws Exception {
@@ -1128,7 +1140,7 @@ public class ToolsForAutoprocessingWebService {
 				LOG.debug("WS PB : PhasingAnalysisId is null , could not create phasing");
 				return errorCodeFK;
 			}
-			
+
 			Phasing3VO phasingValue = null;
 			Phasing3Service phasingService = (Phasing3Service) ejb3ServiceLocator.getLocalService(Phasing3Service.class);
 
@@ -1138,15 +1150,18 @@ public class ToolsForAutoprocessingWebService {
 			}
 
 			Phasing3VO phasingVO = new Phasing3VO();
-			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator.getLocalService(PhasingAnalysis3Service.class);
+			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator
+					.getLocalService(PhasingAnalysis3Service.class);
 			PhasingAnalysis3VO phasingAnalysisVO = null;
 			if (vo.getPhasingAnalysisId() != null && vo.getPhasingAnalysisId() > 0)
 				phasingAnalysisVO = phasingAnalysisService.findByPk(vo.getPhasingAnalysisId());
-			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator.getLocalService(PhasingProgramRun3Service.class);
+			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator
+					.getLocalService(PhasingProgramRun3Service.class);
 			PhasingProgramRun3VO phasingProgramRunVO = null;
 			if (vo.getPhasingProgramRunId() != null && vo.getPhasingProgramRunId() > 0)
 				phasingProgramRunVO = phasingProgramRunService.findByPk(vo.getPhasingProgramRunId(), false);
-			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator.getLocalService(SpaceGroup3Service.class);
+			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator
+					.getLocalService(SpaceGroup3Service.class);
 			SpaceGroup3VO spaceGroupVO = null;
 			if (vo.getSpaceGroupId() != null && vo.getSpaceGroupId() > 0)
 				spaceGroupVO = spaceGroupService.findByPk(vo.getSpaceGroupId());
@@ -1170,7 +1185,7 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "modelBuildingId")
 	public Integer storeOrUpdateModelBuilding(ModelBuildingWS3VO vo) throws Exception {
@@ -1187,9 +1202,10 @@ public class ToolsForAutoprocessingWebService {
 				LOG.debug("WS PB : PhasingAnalysisId is null , could not create modelBuilding");
 				return errorCodeFK;
 			}
-			
+
 			ModelBuilding3VO modelBuildingValue = null;
-			ModelBuilding3Service modelBuildingService = (ModelBuilding3Service) ejb3ServiceLocator.getLocalService(ModelBuilding3Service.class);
+			ModelBuilding3Service modelBuildingService = (ModelBuilding3Service) ejb3ServiceLocator
+					.getLocalService(ModelBuilding3Service.class);
 
 			Integer modelBuildingId = vo.getModelBuildingId();
 			if (vo.getModelBuildingId() == null || vo.getModelBuildingId() == 0) {
@@ -1197,15 +1213,18 @@ public class ToolsForAutoprocessingWebService {
 			}
 
 			ModelBuilding3VO modelBuildingVO = new ModelBuilding3VO();
-			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator.getLocalService(PhasingAnalysis3Service.class);
+			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator
+					.getLocalService(PhasingAnalysis3Service.class);
 			PhasingAnalysis3VO phasingAnalysisVO = null;
 			if (vo.getPhasingAnalysisId() != null && vo.getPhasingAnalysisId() > 0)
 				phasingAnalysisVO = phasingAnalysisService.findByPk(vo.getPhasingAnalysisId());
-			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator.getLocalService(PhasingProgramRun3Service.class);
+			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator
+					.getLocalService(PhasingProgramRun3Service.class);
 			PhasingProgramRun3VO phasingProgramRunVO = null;
 			if (vo.getPhasingProgramRunId() != null && vo.getPhasingProgramRunId() > 0)
 				phasingProgramRunVO = phasingProgramRunService.findByPk(vo.getPhasingProgramRunId(), false);
-			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator.getLocalService(SpaceGroup3Service.class);
+			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator
+					.getLocalService(SpaceGroup3Service.class);
 			SpaceGroup3VO spaceGroupVO = null;
 			if (vo.getSpaceGroupId() != null && vo.getSpaceGroupId() > 0)
 				spaceGroupVO = spaceGroupService.findByPk(vo.getSpaceGroupId());
@@ -1229,9 +1248,7 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
-	
-	
+
 	@WebMethod
 	@WebResult(name = "phasingProgramAttachmentId")
 	public Integer storeOrUpdatePhasingProgramAttachment(PhasingProgramAttachmentWS3VO vo) throws Exception {
@@ -1244,9 +1261,10 @@ public class ToolsForAutoprocessingWebService {
 				LOG.debug("WS PB : PhasingProgramRunId is null , could not create phasingAttachment");
 				return errorCodeFK;
 			}
-			
+
 			PhasingProgramAttachment3VO phasingProgramAttachmentValue = null;
-			PhasingProgramAttachment3Service phasingProgramAttachmentService = (PhasingProgramAttachment3Service) ejb3ServiceLocator.getLocalService(PhasingProgramAttachment3Service.class);
+			PhasingProgramAttachment3Service phasingProgramAttachmentService = (PhasingProgramAttachment3Service) ejb3ServiceLocator
+					.getLocalService(PhasingProgramAttachment3Service.class);
 
 			Integer phasingProgramAttachmentId = vo.getPhasingProgramAttachmentId();
 			if (vo.getPhasingProgramAttachmentId() == null || vo.getPhasingProgramAttachmentId() == 0) {
@@ -1254,7 +1272,8 @@ public class ToolsForAutoprocessingWebService {
 			}
 
 			PhasingProgramAttachment3VO phasingProgramAttachmentVO = new PhasingProgramAttachment3VO();
-			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator.getLocalService(PhasingProgramRun3Service.class);
+			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator
+					.getLocalService(PhasingProgramRun3Service.class);
 			PhasingProgramRun3VO phasingProgramRunVO = null;
 			if (vo.getPhasingProgramRunId() != null && vo.getPhasingProgramRunId() > 0)
 				phasingProgramRunVO = phasingProgramRunService.findByPk(vo.getPhasingProgramRunId(), false);
@@ -1268,7 +1287,8 @@ public class ToolsForAutoprocessingWebService {
 			} else {
 				phasingProgramAttachmentValue = phasingProgramAttachmentService.update(phasingProgramAttachmentVO);
 			}
-			LOG.debug("storeOrUpdatePhasingProgramAttachment " + phasingProgramAttachmentValue.getPhasingProgramAttachmentId());
+			LOG.debug(
+					"storeOrUpdatePhasingProgramAttachment " + phasingProgramAttachmentValue.getPhasingProgramAttachmentId());
 			return phasingProgramAttachmentValue.getPhasingProgramAttachmentId();
 		} catch (Exception e) {
 			LOG.error("WS ERROR: storeOrUpdatePhasingProgramAttachment - " + StringUtils.getCurrentDate() + " - "
@@ -1276,7 +1296,7 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "phasingHasScalingId")
 	public Integer storeOrUpdatePhasingHasScaling(PhasingHasScalingWS3VO vo) throws Exception {
@@ -1293,9 +1313,10 @@ public class ToolsForAutoprocessingWebService {
 				LOG.debug("WS PB : AutoProcScalingId is null , could not create phasingHasScaling");
 				return errorCodeFK;
 			}
-			
+
 			PhasingHasScaling3VO phasingHasScalingValue = null;
-			PhasingHasScaling3Service phasingHasScalingService = (PhasingHasScaling3Service) ejb3ServiceLocator.getLocalService(PhasingHasScaling3Service.class);
+			PhasingHasScaling3Service phasingHasScalingService = (PhasingHasScaling3Service) ejb3ServiceLocator
+					.getLocalService(PhasingHasScaling3Service.class);
 
 			Integer phasingHasScalingId = vo.getPhasingHasScalingId();
 			if (vo.getPhasingAnalysisId() == null || vo.getPhasingAnalysisId() == 0) {
@@ -1306,8 +1327,10 @@ public class ToolsForAutoprocessingWebService {
 			}
 
 			PhasingHasScaling3VO phasingHasScalingVO = new PhasingHasScaling3VO();
-			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator.getLocalService(PhasingAnalysis3Service.class);
-			AutoProcScaling3Service autoProcScalingService = (AutoProcScaling3Service) ejb3ServiceLocator.getLocalService(AutoProcScaling3Service.class);
+			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator
+					.getLocalService(PhasingAnalysis3Service.class);
+			AutoProcScaling3Service autoProcScalingService = (AutoProcScaling3Service) ejb3ServiceLocator
+					.getLocalService(AutoProcScaling3Service.class);
 			PhasingAnalysis3VO phasingAnalysisVO = null;
 			AutoProcScaling3VO autoProcScalingVO = null;
 			if (vo.getPhasingAnalysisId() != null && vo.getPhasingAnalysisId() > 0)
@@ -1333,7 +1356,7 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "phasingStatisticsId")
 	public Integer storeOrUpdatePhasingStatistics(PhasingStatisticsWS3VO vo) throws Exception {
@@ -1346,10 +1369,10 @@ public class ToolsForAutoprocessingWebService {
 				LOG.debug("WS PB : PhasingHasScalingId1 is null , could not create phasingStatistics");
 				return errorCodeFK;
 			}
-			
-			
+
 			PhasingStatistics3VO phasingStatisticsValue = null;
-			PhasingStatistics3Service phasingStatisticsService = (PhasingStatistics3Service) ejb3ServiceLocator.getLocalService(PhasingStatistics3Service.class);
+			PhasingStatistics3Service phasingStatisticsService = (PhasingStatistics3Service) ejb3ServiceLocator
+					.getLocalService(PhasingStatistics3Service.class);
 
 			Integer phasingStatisticsId = vo.getPhasingStatisticsId();
 			if (vo.getPhasingHasScalingId1() == null || vo.getPhasingHasScalingId1() == 0) {
@@ -1360,7 +1383,8 @@ public class ToolsForAutoprocessingWebService {
 			}
 
 			PhasingStatistics3VO phasingStatisticsVO = new PhasingStatistics3VO();
-			PhasingHasScaling3Service phasingHasScalingService = (PhasingHasScaling3Service) ejb3ServiceLocator.getLocalService(PhasingHasScaling3Service.class);
+			PhasingHasScaling3Service phasingHasScalingService = (PhasingHasScaling3Service) ejb3ServiceLocator
+					.getLocalService(PhasingHasScaling3Service.class);
 			PhasingHasScaling3VO phasingHasScaling1VO = null;
 			PhasingHasScaling3VO phasingHasScaling2VO = null;
 			if (vo.getPhasingHasScalingId1() != null && vo.getPhasingHasScalingId1() > 0)
@@ -1386,22 +1410,23 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "spaceGroupId")
 	public Integer getSpaceGroupId(String spaceGroupName) throws Exception {
 		try {
 			LOG.debug("getSpaceGroupId");
 			Integer spaceGroupId = null;
-			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator.getLocalService(SpaceGroup3Service.class);
-			if (spaceGroupName != null){
+			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator
+					.getLocalService(SpaceGroup3Service.class);
+			if (spaceGroupName != null) {
 				String shortSpaceGroup = spaceGroupName.replaceAll(" ", "");
-				List<SpaceGroup3VO>listSpaceGroup = spaceGroupService.findBySpaceGroupShortName(shortSpaceGroup);
-				if (listSpaceGroup != null && !listSpaceGroup.isEmpty()){
+				List<SpaceGroup3VO> listSpaceGroup = spaceGroupService.findBySpaceGroupShortName(shortSpaceGroup);
+				if (listSpaceGroup != null && !listSpaceGroup.isEmpty()) {
 					spaceGroupId = listSpaceGroup.get(0).getSpaceGroupId();
 				}
 			}
-			LOG.debug("getSpaceGroupId " +spaceGroupId);
+			LOG.debug("getSpaceGroupId " + spaceGroupId);
 			return spaceGroupId;
 		} catch (Exception e) {
 			LOG.error("WS ERROR: getSpaceGroupId - " + StringUtils.getCurrentDate() + " - "
@@ -1409,25 +1434,26 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "autoProcScalingIdList")
 	public int[] getAutoProcScalingIdList(Integer autoProcIntegrationId) throws Exception {
 		try {
 			LOG.debug("getAutoProcScalingIdList");
 			int[] autoProcScalingIdList = new int[0];
-			AutoProcScalingHasInt3Service autoProcScalingHasIntService = (AutoProcScalingHasInt3Service) ejb3ServiceLocator.getLocalService(AutoProcScalingHasInt3Service.class);
+			AutoProcScalingHasInt3Service autoProcScalingHasIntService = (AutoProcScalingHasInt3Service) ejb3ServiceLocator
+					.getLocalService(AutoProcScalingHasInt3Service.class);
 			List<AutoProcScalingHasInt3VO> list = autoProcScalingHasIntService.findFiltered(autoProcIntegrationId);
-			if (list != null ){
+			if (list != null) {
 				autoProcScalingIdList = new int[list.size()];
-				int i=0;
+				int i = 0;
 				for (Iterator<AutoProcScalingHasInt3VO> iterator = list.iterator(); iterator.hasNext();) {
 					AutoProcScalingHasInt3VO autoProcScalingHasInt3VO = (AutoProcScalingHasInt3VO) iterator
 							.next();
 					autoProcScalingIdList[i++] = autoProcScalingHasInt3VO.getAutoProcScalingVOId();
 				}
 			}
-			LOG.debug("getAutoProcScalingIdList " +autoProcScalingIdList.length);
+			LOG.debug("getAutoProcScalingIdList " + autoProcScalingIdList.length);
 			return autoProcScalingIdList;
 		} catch (Exception e) {
 			LOG.error("WS ERROR: getAutoProcScalingIdList - " + StringUtils.getCurrentDate() + " - "
@@ -1435,24 +1461,26 @@ public class ToolsForAutoprocessingWebService {
 			throw e;
 		}
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "imageQualityIndicatorsIds")
 	public Integer[] storeOrUpdateImageQualityIndicatorsForFileNames(
-			@WebParam(name = "listImageQualityIndicatorsForWS") List<ImageQualityIndicatorsWS3VO> listImageQualityIndicatorsForWS
-			) throws Exception {
+			@WebParam(name = "listImageQualityIndicatorsForWS") List<ImageQualityIndicatorsWS3VO> listImageQualityIndicatorsForWS)
+			throws Exception {
 		try {
 			LOG.debug("storeOrUpdateImageQualityIndicatorsForFileNames");
-			if (listImageQualityIndicatorsForWS == null){
-				LOG.debug("WS PB : listImageQualityIndicatorsForWS is null , could not create storeOrUpdateImageQualityIndicatorsForFileNames");
+			if (listImageQualityIndicatorsForWS == null) {
+				LOG.debug(
+						"WS PB : listImageQualityIndicatorsForWS is null , could not create storeOrUpdateImageQualityIndicatorsForFileNames");
 				return null;
 			}
 			int nb = listImageQualityIndicatorsForWS.size();
 			Integer[] listIds = new Integer[nb];
 			Image3Service imageService = (Image3Service) ejb3ServiceLocator.getLocalService(Image3Service.class);
-			ImageQualityIndicators3Service imageQualityIndicatorsService = (ImageQualityIndicators3Service) ejb3ServiceLocator.getLocalService(ImageQualityIndicators3Service.class);
+			ImageQualityIndicators3Service imageQualityIndicatorsService = (ImageQualityIndicators3Service) ejb3ServiceLocator
+					.getLocalService(ImageQualityIndicators3Service.class);
 
-			for(int i=0; i<nb; i++){
+			for (int i = 0; i < nb; i++) {
 				ImageQualityIndicatorsWS3VO o = listImageQualityIndicatorsForWS.get(i);
 				Integer autoProcProgramId = o.getAutoProcProgramId();
 				Integer imageId = o.getImageId();
@@ -1470,7 +1498,7 @@ public class ToolsForAutoprocessingWebService {
 				Float binPopCutOffMethod2Res = o.getBinPopCutOffMethod2Res();
 				Double totalIntegratedSignal = o.getTotalIntegratedSignal();
 				Double dozor_score = o.getDozor_score();
-				
+
 				if (autoProcProgramId == null || autoProcProgramId == 0)
 					autoProcProgramId = null;
 
@@ -1479,14 +1507,14 @@ public class ToolsForAutoprocessingWebService {
 					List<Image3VO> listImg = imageService.findFiltered(fileLocation, fileName);
 					if (listImg != null && listImg.size() > 0)
 						imageId = listImg.get(0).getImageId();
-					else{
-						// try to add or remove the last  / -- it seems that there is no rule  with this.
-						if (fileLocation != null && fileLocation.length()> 1){
-							char lastCharact = fileLocation.charAt(fileLocation.length() -1);
-							if (lastCharact == '/'){
-								listImg = imageService.findFiltered(fileLocation.substring(0, fileLocation.length()-1), fileName);
-							}else{
-								listImg = imageService.findFiltered(fileLocation+"/", fileName);
+					else {
+						// try to add or remove the last / -- it seems that there is no rule with this.
+						if (fileLocation != null && fileLocation.length() > 1) {
+							char lastCharact = fileLocation.charAt(fileLocation.length() - 1);
+							if (lastCharact == '/') {
+								listImg = imageService.findFiltered(fileLocation.substring(0, fileLocation.length() - 1), fileName);
+							} else {
+								listImg = imageService.findFiltered(fileLocation + "/", fileName);
 							}
 							if (listImg != null && listImg.size() > 0)
 								imageId = listImg.get(0).getImageId();
@@ -1495,20 +1523,21 @@ public class ToolsForAutoprocessingWebService {
 				}
 				Integer id = null;
 				if (imageId == null) {
-					LOG.debug("WS PB : ImageId is null , could not create ImageQualityIndicators "+fileLocation+", "+fileName);
-					//return errorCodeFK;
+					LOG.debug(
+							"WS PB : ImageId is null , could not create ImageQualityIndicators " + fileLocation + ", " + fileName);
+					// return errorCodeFK;
 				}
 
 				if (autoProcProgramId == null) {
 					LOG.debug("WS PB : autoProcProgramId is null , could not create ImageQualityIndicators");
-					//return errorCodeFK;
+					// return errorCodeFK;
 				}
-				if (imageId != null && autoProcProgramId != null){
-				
+				if (imageId != null && autoProcProgramId != null) {
+
 					Integer imageQualityIndicatorsId = null;
-					
+
 					List<ImageQualityIndicators3VO> listImgQualityInd = imageQualityIndicatorsService.findByImageId(imageId);
-					if (listImgQualityInd != null && listImgQualityInd.size() > 0){
+					if (listImgQualityInd != null && listImgQualityInd.size() > 0) {
 						imageQualityIndicatorsId = listImgQualityInd.get(0).getImageQualityIndicatorsId();
 					}
 
@@ -1520,50 +1549,52 @@ public class ToolsForAutoprocessingWebService {
 							StringUtils.getCurrentTimeStamp(), totalIntegratedSignal, dozor_score);
 					id = storeOrUpdateImageQualityIndicators(vo);
 					listIds[i] = id;
-				}else{
-					listIds[i] =errorCodeFK;
+				} else {
+					listIds[i] = errorCodeFK;
 				}
 			}
 			return listIds;
 
 		} catch (Exception e) {
-			LOG.error("WS ERROR: storeOrUpdateImageQualityIndicatorsForFileNames - " + StringUtils.getCurrentDate() + " - " + (listImageQualityIndicatorsForWS == null?"null":""+listImageQualityIndicatorsForWS.size()));
+			LOG.error("WS ERROR: storeOrUpdateImageQualityIndicatorsForFileNames - " + StringUtils.getCurrentDate() + " - "
+					+ (listImageQualityIndicatorsForWS == null ? "null" : "" + listImageQualityIndicatorsForWS.size()));
 			throw e;
 		}
 
 	}
-	
-	
+
 	protected Gson getGson() {
-		return new GsonBuilder().serializeNulls().excludeFieldsWithModifiers(Modifier.PRIVATE).serializeSpecialFloatingPointValues()
+		return new GsonBuilder().serializeNulls().excludeFieldsWithModifiers(Modifier.PRIVATE)
+				.serializeSpecialFloatingPointValues()
 				.create();
 	}
 
 	protected PhasingStep3Service getPhasingStep3Service() throws NamingException {
 		return (PhasingStep3Service) Ejb3ServiceLocator.getInstance().getLocalService(PhasingStep3Service.class);
 	}
-	
+
 	protected SpaceGroup3Service getSpaceGroup3Service() throws NamingException {
 		return (SpaceGroup3Service) Ejb3ServiceLocator.getInstance().getLocalService(SpaceGroup3Service.class);
 	}
-	
+
 	protected PhasingProgramRun3Service getPhasingProgramRun3Service() throws NamingException {
-		return (PhasingProgramRun3Service) Ejb3ServiceLocator.getInstance().getLocalService(PhasingProgramRun3Service.class);
+		return (PhasingProgramRun3Service) Ejb3ServiceLocator.getInstance()
+				.getLocalService(PhasingProgramRun3Service.class);
 	}
-	
+
 	protected PhasingProgramAttachment3Service getPhasingProgramAttachment3Service() throws NamingException {
-		return (PhasingProgramAttachment3Service) Ejb3ServiceLocator.getInstance().getLocalService(PhasingProgramAttachment3Service.class);
+		return (PhasingProgramAttachment3Service) Ejb3ServiceLocator.getInstance()
+				.getLocalService(PhasingProgramAttachment3Service.class);
 	}
-	
+
 	protected long logInit(String methodName, Logger logger, Object... args) {
 		logger.info("-----------------------");
 		this.now = System.currentTimeMillis();
 		ArrayList<String> params = new ArrayList<String>();
 		for (Object object : args) {
-			if (object != null){
+			if (object != null) {
 				params.add(object.toString());
-			}
-			else{
+			} else {
 				params.add("null");
 			}
 		}
@@ -1572,13 +1603,12 @@ public class ToolsForAutoprocessingWebService {
 				System.currentTimeMillis(), this.getGson().toJson(params));
 		return this.now;
 	}
-	
-	
 
 	protected void logFinish(String methodName, long start, Logger logger) {
 		logger.debug("### [" + methodName.toUpperCase() + "] Execution time was "
 				+ (System.currentTimeMillis() - this.now) + " ms.");
-		LoggerFormatter.log(logger, LoggerFormatter.Package.ISPyB_MX_AUTOPROCESSING, methodName, start, System.currentTimeMillis(),
+		LoggerFormatter.log(logger, LoggerFormatter.Package.ISPyB_MX_AUTOPROCESSING, methodName, start,
+				System.currentTimeMillis(),
 				System.currentTimeMillis() - this.now);
 
 	}
@@ -1587,60 +1617,61 @@ public class ToolsForAutoprocessingWebService {
 		e.printStackTrace();
 		LoggerFormatter.log(logger, LoggerFormatter.Package.ISPyB_MX_AUTOPROCESSING_ERROR, methodName, start,
 				System.currentTimeMillis(), e.getMessage(), e);
-		
+
 	}
-	
+
 	@WebMethod
 	@WebResult(name = "storePhasingAnalysis")
-	public String storePhasingAnalysis(String phasingStep, String spaceGroup, String run, String attachments, String phasingStatistics){
-		
-		
+	public String storePhasingAnalysis(String phasingStep, String spaceGroup, String run, String attachments,
+			String phasingStatistics) {
+
 		String methodName = "storePhasingAnalysis";
 		long start = this.logInit(methodName, LOG, phasingStep, spaceGroup, run, attachments, phasingStatistics);
-		
+
 		try {
-			
-			
+
 			PhasingStepVO phasingStepVO = this.getGson().fromJson(phasingStep, PhasingStepVO.class);
 			SpaceGroup3VO spaceGroup3VO = this.getGson().fromJson(spaceGroup, SpaceGroup3VO.class);
-			List<SpaceGroup3VO> spaceGroups = this.getSpaceGroup3Service().findBySpaceGroupShortName(spaceGroup3VO.getSpaceGroupShortName());
-			
-			if (spaceGroups.size() > 0){
+			List<SpaceGroup3VO> spaceGroups = this.getSpaceGroup3Service()
+					.findBySpaceGroupShortName(spaceGroup3VO.getSpaceGroupShortName());
+
+			if (spaceGroups.size() > 0) {
 				phasingStepVO.setSpaceGroupVO(spaceGroups.get(0));
-			}
-			else{
+			} else {
 				/** Creating Space Group **/
 				phasingStepVO.setSpaceGroupVO(this.getSpaceGroup3Service().create(spaceGroup3VO));
 			}
 
 			/** Creating the attachments **/
 			List<PhasingProgramAttachment3VO> phasingProgramAttachment3VOs = new ArrayList<PhasingProgramAttachment3VO>();
-			if (attachments != null){
-				Type listType = new TypeToken<ArrayList<PhasingProgramAttachment3VO>>() {}.getType();
+			if (attachments != null) {
+				Type listType = new TypeToken<ArrayList<PhasingProgramAttachment3VO>>() {
+				}.getType();
 				phasingProgramAttachment3VOs = this.getGson().fromJson(attachments, listType);
 			}
-			
+
 			/** Program Run **/
-			PhasingProgramRun3VO phasingProgramRun3VO =  this.getGson().fromJson(run, PhasingProgramRun3VO.class);
+			PhasingProgramRun3VO phasingProgramRun3VO = this.getGson().fromJson(run, PhasingProgramRun3VO.class);
 			PhasingProgramRun3VO program = this.getPhasingProgramRun3Service().create(phasingProgramRun3VO);
 			phasingStepVO.setPhasingProgramRunVO(program);
-			
-			
+
 			for (PhasingProgramAttachment3VO phasingProgramAttachment3VO : phasingProgramAttachment3VOs) {
 				phasingProgramAttachment3VO.setPhasingProgramRunVO(program);
 				this.getPhasingProgramAttachment3Service().create(phasingProgramAttachment3VO);
 			}
 			phasingStepVO.setRecordTimeStamp(StringUtils.getCurrentTimeStamp());
 			phasingStepVO = this.getPhasingStep3Service().merge(phasingStepVO);
-			
+
 			/** Statistics **/
 			List<PhasingStatistics3VO> phasingStatistics3VOList = new ArrayList<PhasingStatistics3VO>();
-			if (phasingStatistics != null){
-				Type listType = new TypeToken<ArrayList<PhasingStatistics3VO>>() {}.getType();
+			if (phasingStatistics != null) {
+				Type listType = new TypeToken<ArrayList<PhasingStatistics3VO>>() {
+				}.getType();
 				phasingStatistics3VOList = this.getGson().fromJson(phasingStatistics, listType);
 			}
-			PhasingStatistics3Service phasingStatisticsService = (PhasingStatistics3Service) ejb3ServiceLocator.getLocalService(PhasingStatistics3Service.class);
-			if (phasingStatistics3VOList.size() > 0){
+			PhasingStatistics3Service phasingStatisticsService = (PhasingStatistics3Service) ejb3ServiceLocator
+					.getLocalService(PhasingStatistics3Service.class);
+			if (phasingStatistics3VOList.size() > 0) {
 				for (PhasingStatistics3VO phasingStatistics3VO : phasingStatistics3VOList) {
 					phasingStatistics3VO.setPhasingStepId(phasingStepVO.getPhasingStepId());
 					phasingStatistics3VO.setRecordTimeStamp(StringUtils.getCurrentTimeStamp());
@@ -1649,20 +1680,18 @@ public class ToolsForAutoprocessingWebService {
 			}
 			this.logFinish(methodName, start, LOG);
 			return this.getGson().toJson(phasingStepVO);
-			
+
 		} catch (Exception e) {
 			this.logError(methodName, e, start, LOG);
 			return e.getMessage();
 		}
-		
-		
+
 	}
-			
+
 	@WebMethod
 	@WebResult(name = "phasingDataId")
 	public Integer storePhasingData(
-			@WebParam(name = "phasingData") PhasingData phasingData
-			) throws Exception {
+			@WebParam(name = "phasingData") PhasingData phasingData) throws Exception {
 		try {
 			LOG.debug("storePhasingData");
 			if (phasingData == null) {
@@ -1672,8 +1701,8 @@ public class ToolsForAutoprocessingWebService {
 			//
 			// step
 			Integer step = phasingData.getStep();
-			if (step == null || Arrays.binarySearch(Constants.PHASING_STEPS, step) < 0){
-				LOG.debug("WS PB : step for phasingData is not recognized "+step);
+			if (step == null || Arrays.binarySearch(Constants.PHASING_STEPS, step) < 0) {
+				LOG.debug("WS PB : step for phasingData is not recognized " + step);
 				return -1;
 			}
 			Integer autoProcScalingId = phasingData.getAutoProcScalingId();
@@ -1684,19 +1713,20 @@ public class ToolsForAutoprocessingWebService {
 			String method = phasingData.getMethod();
 			Double solventContent = phasingData.getSolventContent();
 			Boolean enantiomorph = phasingData.getEnantiomorph();
-			PhasingProgramRun3VO phasingProgramRun = phasingData.getPhasingProgramRun(); 
+			PhasingProgramRun3VO phasingProgramRun = phasingData.getPhasingProgramRun();
 			List<PhasingProgramAttachmentWS3VO> listPhasingProgramAttachment = phasingData.getListPhasingProgramAttachment();
-			List<PhasingStatisticsWS3VO> listPhasingStatistics  = phasingData.getListPhasingStatistics();
+			List<PhasingStatisticsWS3VO> listPhasingStatistics = phasingData.getListPhasingStatistics();
 			if (autoProcScalingId == null) {
 				LOG.debug("WS PB : autoProcScalingId is null , could not create preparePhasingData");
 				return errorCodeFK;
 			}
-			if (phasingProgramRun == null){
+			if (phasingProgramRun == null) {
 				LOG.debug("WS PB : phasingProgramRun is null , could not create preparePhasingData");
 				return errorCodeFK;
 			}
 			// autoProcScaling
-			AutoProcScaling3Service autoProcScalingService = (AutoProcScaling3Service) ejb3ServiceLocator.getLocalService(AutoProcScaling3Service.class);
+			AutoProcScaling3Service autoProcScalingService = (AutoProcScaling3Service) ejb3ServiceLocator
+					.getLocalService(AutoProcScaling3Service.class);
 			AutoProcScaling3VO autoProcScalingValue = autoProcScalingService.findByPk(autoProcScalingId);
 			// update session
 			Session3Service sessionService = (Session3Service) ejb3ServiceLocator.getLocalService(Session3Service.class);
@@ -1704,31 +1734,38 @@ public class ToolsForAutoprocessingWebService {
 			ToolsForCollectionWebService.updateSession(sessionVO);
 			// create PhasingAnalysis
 			PhasingAnalysis3VO phasingAnalysisVO = new PhasingAnalysis3VO(null, StringUtils.getCurrentTimeStamp());
-			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator.getLocalService(PhasingAnalysis3Service.class);
+			PhasingAnalysis3Service phasingAnalysisService = (PhasingAnalysis3Service) ejb3ServiceLocator
+					.getLocalService(PhasingAnalysis3Service.class);
 			PhasingAnalysis3VO phasingAnalysisValue = phasingAnalysisService.create(phasingAnalysisVO);
 			// phasingHasScaling
-			PhasingHasScaling3VO phasingHasScalingVO = new PhasingHasScaling3VO(null, phasingAnalysisValue, autoProcScalingValue, datasetNumber, StringUtils.getCurrentTimeStamp());
-			PhasingHasScaling3Service phasingHasScalingService = (PhasingHasScaling3Service) ejb3ServiceLocator.getLocalService(PhasingHasScaling3Service.class);
+			PhasingHasScaling3VO phasingHasScalingVO = new PhasingHasScaling3VO(null, phasingAnalysisValue,
+					autoProcScalingValue, datasetNumber, StringUtils.getCurrentTimeStamp());
+			PhasingHasScaling3Service phasingHasScalingService = (PhasingHasScaling3Service) ejb3ServiceLocator
+					.getLocalService(PhasingHasScaling3Service.class);
 			PhasingHasScaling3VO phasingHasScalingValue = phasingHasScalingService.create(phasingHasScalingVO);
 			// get Space Group
-			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator.getLocalService(SpaceGroup3Service.class);
+			SpaceGroup3Service spaceGroupService = (SpaceGroup3Service) ejb3ServiceLocator
+					.getLocalService(SpaceGroup3Service.class);
 			List<SpaceGroup3VO> listSpaceGroup = null;
-			if (spaceGroup != null){
+			if (spaceGroup != null) {
 				listSpaceGroup = spaceGroupService.findBySpaceGroupShortName(spaceGroup);
 			}
 			SpaceGroup3VO spaceGroupValue = null;
-			if (listSpaceGroup != null && !listSpaceGroup.isEmpty()){
+			if (listSpaceGroup != null && !listSpaceGroup.isEmpty()) {
 				spaceGroupValue = listSpaceGroup.get(0);
 			}
 			// phasingProgramRun
 			phasingProgramRun.setPhasingProgramRunId(null);
 			phasingProgramRun.setRecordTimeStamp(StringUtils.getCurrentTimeStamp());
-			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator.getLocalService(PhasingProgramRun3Service.class);
+			PhasingProgramRun3Service phasingProgramRunService = (PhasingProgramRun3Service) ejb3ServiceLocator
+					.getLocalService(PhasingProgramRun3Service.class);
 			PhasingProgramRun3VO phasingProgramRunValue = phasingProgramRunService.create(phasingProgramRun);
 			// phasingProgramAttachment
-			PhasingProgramAttachment3Service phasingProgramAttachmentService = (PhasingProgramAttachment3Service) ejb3ServiceLocator.getLocalService(PhasingProgramAttachment3Service.class);
-			if (listPhasingProgramAttachment != null){
-				for(Iterator<PhasingProgramAttachmentWS3VO> iterator = listPhasingProgramAttachment.iterator(); iterator.hasNext();){
+			PhasingProgramAttachment3Service phasingProgramAttachmentService = (PhasingProgramAttachment3Service) ejb3ServiceLocator
+					.getLocalService(PhasingProgramAttachment3Service.class);
+			if (listPhasingProgramAttachment != null) {
+				for (Iterator<PhasingProgramAttachmentWS3VO> iterator = listPhasingProgramAttachment.iterator(); iterator
+						.hasNext();) {
 					PhasingProgramAttachmentWS3VO vo = iterator.next();
 					PhasingProgramAttachment3VO phasingProgramAttachmentVO = new PhasingProgramAttachment3VO();
 					phasingProgramAttachmentVO.fillVOFromWS(vo);
@@ -1738,9 +1775,10 @@ public class ToolsForAutoprocessingWebService {
 				}
 			}
 			// phasingStatistics
-			PhasingStatistics3Service phasingStatisticsService = (PhasingStatistics3Service) ejb3ServiceLocator.getLocalService(PhasingStatistics3Service.class);
-			if (listPhasingStatistics != null){
-				for(Iterator<PhasingStatisticsWS3VO> iterator = listPhasingStatistics.iterator(); iterator.hasNext();){
+			PhasingStatistics3Service phasingStatisticsService = (PhasingStatistics3Service) ejb3ServiceLocator
+					.getLocalService(PhasingStatistics3Service.class);
+			if (listPhasingStatistics != null) {
+				for (Iterator<PhasingStatisticsWS3VO> iterator = listPhasingStatistics.iterator(); iterator.hasNext();) {
 					PhasingStatisticsWS3VO vo = iterator.next();
 					PhasingStatistics3VO phasingStatisticsVO = new PhasingStatistics3VO();
 					phasingStatisticsVO.fillVOFromWS(vo);
@@ -1754,8 +1792,9 @@ public class ToolsForAutoprocessingWebService {
 				}
 			}
 			// phasing Data: step
-			if (step.equals(Constants.PHASING_STEP_PREPARE_PHASING_DATA)){
-				PreparePhasingData3Service preparePhasingDataService = (PreparePhasingData3Service) ejb3ServiceLocator.getLocalService(PreparePhasingData3Service.class);
+			if (step.equals(Constants.PHASING_STEP_PREPARE_PHASING_DATA)) {
+				PreparePhasingData3Service preparePhasingDataService = (PreparePhasingData3Service) ejb3ServiceLocator
+						.getLocalService(PreparePhasingData3Service.class);
 				PreparePhasingData3VO preparePhasingDataVO = new PreparePhasingData3VO();
 				preparePhasingDataVO.setPreparePhasingDataId(null);
 				preparePhasingDataVO.setPhasingProgramRunVO(phasingProgramRunValue);
@@ -1766,8 +1805,9 @@ public class ToolsForAutoprocessingWebService {
 				preparePhasingDataVO.setRecordTimeStamp(StringUtils.getCurrentTimeStamp());
 				PreparePhasingData3VO preparePhasingDataValue = preparePhasingDataService.create(preparePhasingDataVO);
 				return preparePhasingDataValue.getPreparePhasingDataId();
-			}else if (step.equals(Constants.PHASING_STEP_SUBSTRUCTURE_DETERMINATION)){
-				SubstructureDetermination3Service subStructureDeterminationService = (SubstructureDetermination3Service) ejb3ServiceLocator.getLocalService(SubstructureDetermination3Service.class);
+			} else if (step.equals(Constants.PHASING_STEP_SUBSTRUCTURE_DETERMINATION)) {
+				SubstructureDetermination3Service subStructureDeterminationService = (SubstructureDetermination3Service) ejb3ServiceLocator
+						.getLocalService(SubstructureDetermination3Service.class);
 				SubstructureDetermination3VO subStructureDeterminationVO = new SubstructureDetermination3VO();
 				subStructureDeterminationVO.setSubstructureDeterminationId(null);
 				subStructureDeterminationVO.setPhasingProgramRunVO(phasingProgramRunValue);
@@ -1777,9 +1817,10 @@ public class ToolsForAutoprocessingWebService {
 				subStructureDeterminationVO.setHighRes(highRes);
 				subStructureDeterminationVO.setMethod(method);
 				subStructureDeterminationVO.setRecordTimeStamp(StringUtils.getCurrentTimeStamp());
-				SubstructureDetermination3VO subStructureDeterminationValue = subStructureDeterminationService.create(subStructureDeterminationVO);
+				SubstructureDetermination3VO subStructureDeterminationValue = subStructureDeterminationService
+						.create(subStructureDeterminationVO);
 				return subStructureDeterminationValue.getSubstructureDeterminationId();
-			}else if (step.equals(Constants.PHASING_STEP_PHASING)){
+			} else if (step.equals(Constants.PHASING_STEP_PHASING)) {
 				Phasing3Service phasingService = (Phasing3Service) ejb3ServiceLocator.getLocalService(Phasing3Service.class);
 				Phasing3VO phasingVO = new Phasing3VO();
 				phasingVO.setPhasingId(null);
@@ -1794,8 +1835,9 @@ public class ToolsForAutoprocessingWebService {
 				phasingVO.setRecordTimeStamp(StringUtils.getCurrentTimeStamp());
 				Phasing3VO phasingValue = phasingService.create(phasingVO);
 				return phasingValue.getPhasingId();
-			}else if (step.equals(Constants.PHASING_STEP_MODEL_BUILDING)){
-				ModelBuilding3Service modelBuildingService = (ModelBuilding3Service) ejb3ServiceLocator.getLocalService(ModelBuilding3Service.class);
+			} else if (step.equals(Constants.PHASING_STEP_MODEL_BUILDING)) {
+				ModelBuilding3Service modelBuildingService = (ModelBuilding3Service) ejb3ServiceLocator
+						.getLocalService(ModelBuilding3Service.class);
 				ModelBuilding3VO modelBuildingVO = new ModelBuilding3VO();
 				modelBuildingVO.setModelBuildingId(null);
 				modelBuildingVO.setPhasingProgramRunVO(phasingProgramRunValue);
@@ -1809,7 +1851,8 @@ public class ToolsForAutoprocessingWebService {
 			}
 			return -1;
 		} catch (Exception e) {
-			LOG.error("WS ERROR: storePhasingData - " + StringUtils.getCurrentDate() + " - " + (phasingData == null?"":phasingData.toWSString()) );
+			LOG.error("WS ERROR: storePhasingData - " + StringUtils.getCurrentDate() + " - "
+					+ (phasingData == null ? "" : phasingData.toWSString()));
 			throw e;
 		}
 	}

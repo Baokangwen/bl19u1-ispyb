@@ -49,119 +49,119 @@ function DataCollectionGrid(args) {
 
 	this.minDCId = 1;
 	this.maxDCId = 0;
-	
+
 	this.rMergeCutoff = 10;
 	this.iSigmaCutoff = 1;
-	
+
 	// dataCollection data model
 	Ext.define('DataCollectionModel', {
-			extend : 'Ext.data.Model',
-			fields : [{
-					name : 'dataCollectionId',
-					mapping : 'dataCollectionId'
-				}, {
-					name : 'experimentType',
-					mapping : 'experimentType'
-				}, {
-					name : 'startTime',
-					mapping : 'startTime',
-					type : 'date',
-					dateFormat : 'd-m-Y H:i:s'
-				}, {
-				    name : 'endTime',
-					mapping : 'endTime',
-					type : 'date',
-					dateFormat : 'd-m-Y H:i:s'
-				}, {
-					name : 'beamLineName',
-					mapping : 'beamLineName'
-				}, {
-					name : 'proposal',
-					mapping : 'proposal'
-				}, {
-					name : 'login',
-					mapping : 'login'		
-				}, {
-					name : 'imagePrefix',
-					mapping : 'imagePrefix'
-				}, {
-					name : 'dataCollectionNumber',
-					mapping : 'dataCollectionNumber'
-				}, {
-					name : 'proteinAcronym',
-					mapping : 'proteinAcronym'
-				}, {
-					name : 'pdbFileName',
-					mapping : 'pdbFileName'
-				}, {
-					name : 'numberOfImages',
-					mapping : 'numberOfImages'
-				}, {
-					name : 'hasSnapshot',
-					mapping : 'hasSnapshot'
-				}, {
-					name : 'runStatus',
-					mapping : 'runStatus'
-				}, {
-					name : 'autoProc',
-					mapping : 'autoProc'
-				}, {
-					name : 'autoProcStatisticsOverall',
-					mapping : 'autoProcStatisticsOverall'
-				}, {
-					name : 'autoProcStatisticsInner',
-					mapping : 'autoProcStatisticsInner'
-				}, {
-					name : 'autoProcStatisticsOuter',
-					mapping : 'autoProcStatisticsOuter'
-				}, {
-					name : 'screeningOutput',
-					mapping : 'screeningOutput'
-				}, {
-					name : 'lattice',
-					mapping : 'lattice'
-				}, {
-					name : 'comments',
-					mapping : 'comments'
-				}, {
-					name : 'autoprocessingStatus',
-					mapping : 'autoprocessingStatus'
-				}, {
-					name : 'autoprocessingStep',
-					mapping : 'autoprocessingStep'
-				}, {
-					name : 'wavelength',
-					mapping : 'wavelength'
-				}, {
-					name : 'transmission',
-					mapping : 'transmission'
-				}, {
-					name : 'exposureTime',
-					mapping : 'exposureTime'
-				}, {
-					name : 'axisStart',
-					mapping : 'axisStart'
-				}, {
-					name : 'axisRange',
-					mapping : 'axisRange'
-				}, {
-					name : 'resolution',
-					mapping : 'resolution'
-				}, {
-					name : 'transmission',
-					mapping : 'transmission'
-				}, {
-					name : 'hasAutoProcAttachment',
-					mapping : 'hasAutoProcAttachment'
-				}, {
-					name : 'printableForReport',
-					mapping : 'printableForReport'
-				}, {
-					name : 'skipForReport',
-					mapping : 'skipForReport'
-				}],
-			idProperty : 'dataCollectionId'
-		});
+		extend: 'Ext.data.Model',
+		fields: [{
+			name: 'dataCollectionId',
+			mapping: 'dataCollectionId'
+		}, {
+			name: 'experimentType',
+			mapping: 'experimentType'
+		}, {
+			name: 'startTime',
+			mapping: 'startTime',
+			type: 'date',
+			dateFormat: 'd-m-Y H:i:s'
+		}, {
+			name: 'endTime',
+			mapping: 'endTime',
+			type: 'date',
+			dateFormat: 'd-m-Y H:i:s'
+		}, {
+			name: 'beamLineName',
+			mapping: 'beamLineName'
+		}, {
+			name: 'proposal',
+			mapping: 'proposal'
+		}, {
+			name: 'login',
+			mapping: 'login'
+		}, {
+			name: 'imagePrefix',
+			mapping: 'imagePrefix'
+		}, {
+			name: 'dataCollectionNumber',
+			mapping: 'dataCollectionNumber'
+		}, {
+			name: 'proteinAcronym',
+			mapping: 'proteinAcronym'
+		}, {
+			name: 'pdbFileName',
+			mapping: 'pdbFileName'
+		}, {
+			name: 'numberOfImages',
+			mapping: 'numberOfImages'
+		}, {
+			name: 'hasSnapshot',
+			mapping: 'hasSnapshot'
+		}, {
+			name: 'runStatus',
+			mapping: 'runStatus'
+		}, {
+			name: 'autoProc',
+			mapping: 'autoProc'
+		}, {
+			name: 'autoProcStatisticsOverall',
+			mapping: 'autoProcStatisticsOverall'
+		}, {
+			name: 'autoProcStatisticsInner',
+			mapping: 'autoProcStatisticsInner'
+		}, {
+			name: 'autoProcStatisticsOuter',
+			mapping: 'autoProcStatisticsOuter'
+		}, {
+			name: 'screeningOutput',
+			mapping: 'screeningOutput'
+		}, {
+			name: 'lattice',
+			mapping: 'lattice'
+		}, {
+			name: 'comments',
+			mapping: 'comments'
+		}, {
+			name: 'autoprocessingStatus',
+			mapping: 'autoprocessingStatus'
+		}, {
+			name: 'autoprocessingStep',
+			mapping: 'autoprocessingStep'
+		}, {
+			name: 'wavelength',
+			mapping: 'wavelength'
+		}, {
+			name: 'transmission',
+			mapping: 'transmission'
+		}, {
+			name: 'exposureTime',
+			mapping: 'exposureTime'
+		}, {
+			name: 'axisStart',
+			mapping: 'axisStart'
+		}, {
+			name: 'axisRange',
+			mapping: 'axisRange'
+		}, {
+			name: 'resolution',
+			mapping: 'resolution'
+		}, {
+			name: 'transmission',
+			mapping: 'transmission'
+		}, {
+			name: 'hasAutoProcAttachment',
+			mapping: 'hasAutoProcAttachment'
+		}, {
+			name: 'printableForReport',
+			mapping: 'printableForReport'
+		}, {
+			name: 'skipForReport',
+			mapping: 'skipForReport'
+		}],
+		idProperty: 'dataCollectionId'
+	});
 }
 
 // args passed to the constructor
@@ -203,7 +203,7 @@ DataCollectionGrid.prototype.setArgs = function (args) {
 		if (args.rMergeCutoff != null) {
 			this.rMergeCutoff = args.rMergeCutoff;
 		}
-		
+
 	}
 };
 
@@ -241,7 +241,7 @@ DataCollectionGrid.prototype.renderGrid = function () {
 			if (id > this.maxDCId) {
 				this.maxDCId = id;
 			}
-			if (id < this.minDCId) { 
+			if (id < this.minDCId) {
 				this.minDCId = id;
 			}
 		}
@@ -250,55 +250,55 @@ DataCollectionGrid.prototype.renderGrid = function () {
 	var data = [];
 	// build columns
 	var columns = this._getColumns();
-	
-	
+
+
 	// grid data
 	if (this.pagingMode) {
 		this.store = Ext.create('Ext.data.Store', {
-				model : 'DataCollectionModel',
-				autoload : false,
-				pageSize : this.pageSize,
-				proxy : {
-					type : 'pagingmemory',
-					data : this.features,
-					reader : {
-						type : 'array'
-					}
+			model: 'DataCollectionModel',
+			autoload: false,
+			pageSize: this.pageSize,
+			proxy: {
+				type: 'pagingmemory',
+				data: this.features,
+				reader: {
+					type: 'array'
 				}
-			});
+			}
+		});
 	} else if (_this.groupFieldDefault) {
 		this.store = Ext.create('Ext.data.Store', {
-				model : 'DataCollectionModel',
-				autoload : false,
-				groupField: _this.groupFieldDefault
-			});
+			model: 'DataCollectionModel',
+			autoload: false,
+			groupField: _this.groupFieldDefault
+		});
 	} else {
 		this.store = Ext.create('Ext.data.Store', {
-			model : 'DataCollectionModel',
+			model: 'DataCollectionModel',
 			autoload: false
 		});
 	}
-	
+
 	// bottom bar
 	var bbar = null;
 	var pagingButtonText = "Pagination";
 	if (this.pagingMode) {
 		pagingButtonText = "Remove pagination";
 		bbar = Ext.create('Ext.PagingToolbar', {
-				store : this.store,
-				pageSize : this.pageSize,
-				displayInfo : true,
-				displayMsg : 'Displaying dataCollections {0} - {1} of {2}',
-				emptyMsg : "No dataCollection to display",
-				listeners : {
-					afterrender : function () {
-						var a = Ext.query("button[data-qtip=Refresh]");
-						for (var x = 0; x < a.length; x++) {
-							a[x].style.display = "none";
-						}
+			store: this.store,
+			pageSize: this.pageSize,
+			displayInfo: true,
+			displayMsg: 'Displaying dataCollections {0} - {1} of {2}',
+			emptyMsg: "No dataCollection to display",
+			listeners: {
+				afterrender: function () {
+					var a = Ext.query("button[data-qtip=Refresh]");
+					for (var x = 0; x < a.length; x++) {
+						a[x].style.display = "none";
 					}
 				}
-			});
+			}
+		});
 
 	}
 
@@ -313,15 +313,15 @@ DataCollectionGrid.prototype.renderGrid = function () {
 
 	// this grid can be edited
 	var cellEditing = Ext.create('Ext.grid.plugin.CellEditing', {
-			clicksToEdit : 1
-		});
+		clicksToEdit: 1
+	});
 
 	// grouping grid
 	_this.groupingFeature = Ext.create('Ext.grid.feature.Grouping', {
-		groupHeaderTpl : '{columnName}: {name} ({rows.length} Item{[values.rows.length > 1 ? "s" : ""]})',
-		hideGroupedHeader : true,
-		startCollapsed : false,
-		id : 'dataCollectionGrouping'
+		groupHeaderTpl: '{columnName}: {name} ({rows.length} Item{[values.rows.length > 1 ? "s" : ""]})',
+		hideGroupedHeader: true,
+		startCollapsed: false,
+		id: 'dataCollectionGrouping'
 	});
 	var groups = this.store.getGroups();
 	var len = groups.length;
@@ -336,135 +336,135 @@ DataCollectionGrid.prototype.renderGrid = function () {
 
 	// Define the model for a rank
 	Ext.regModel('Rank', {
-			fields : [{
-					type : 'string',
-					name : 'name'
-				}]
-		});
+		fields: [{
+			type: 'string',
+			name: 'name'
+		}]
+	});
 	var ranks = [{
-			"name" : "EDNA"
-		}, {
-			"name" : "AutoProc"
-		}];
+		"name": "EDNA"
+	}, {
+		"name": "AutoProc"
+	}];
 	// The data store holding the ranks
 	var rankStore = Ext.create('Ext.data.Store', {
-			model : 'Rank',
-			data : ranks
-		});
+		model: 'Rank',
+		data: ranks
+	});
 
 	// Simple ComboBox using the data store
 	var rankCombo = Ext.create('Ext.form.field.ComboBox', {
-			displayField : 'name',
-			width : 100,
-			labelWidth : 10,
-			store : rankStore,
-			queryMode : 'local',
-			typeAhead : true,
-			forceSelection : true,
-			value : 'EDNA',
-			listeners : {
-				change : function (field, newValue, oldValue) {
-					_this.changeRank();
-				}
+		displayField: 'name',
+		width: 100,
+		labelWidth: 10,
+		store: rankStore,
+		queryMode: 'local',
+		typeAhead: true,
+		forceSelection: true,
+		value: 'EDNA',
+		listeners: {
+			change: function (field, newValue, oldValue) {
+				_this.changeRank();
 			}
-		});
+		}
+	});
 
 	// top bar with buttons
 	var tbar = [];
 	if (!this.displayLastCollect) {
 		tbar.push({
-				text : 'Save',
-				tooltip : 'Save dataCollections: comments and skip status',
-				icon : '../images/save.gif',
-				handler : function () {
-					_this.onSaveButtonClicked.notify({});
-				}
-			});
+			text: 'Save',
+			tooltip: 'Save dataCollections: comments and skip status',
+			icon: '../images/save.gif',
+			handler: function () {
+				_this.onSaveButtonClicked.notify({});
+			}
+		});
 		tbar.push({
-				text : 'Experiment Parameters',
-				tooltip : 'Expand or Collapse Experiment Parameter',
-				icon : '../images/Info_16x16_01.png',
-				handler : function () {
-					_this.hideAndShowExperimentParameter();
-				}
-			});
+			text: 'Experiment Parameters',
+			tooltip: 'Expand or Collapse Experiment Parameter',
+			icon: '../images/Info_16x16_01.png',
+			handler: function () {
+				_this.hideAndShowExperimentParameter();
+			}
+		});
 		tbar.push({
-				text : 'Rank',
-				tooltip : 'Start Sample Ranking',
-				handler : function () {
-					_this.startRank();
-				}
-			}, rankCombo);
+			text: 'Rank',
+			tooltip: 'Start Sample Ranking',
+			handler: function () {
+				_this.startRank();
+			}
+		}, rankCombo);
 	}
 
 	if (this.displayLastCollect) {
 		tbar.push({
-				text : pagingButtonText,
-				handler : function () {
-					_this.onPagingMode.notify();
-				}
-			});
+			text: pagingButtonText,
+			handler: function () {
+				_this.onPagingMode.notify();
+			}
+		});
 	}
 	tbar.push('->');
 	tbar.push({
-		text : 'Expand All',
-		handler : function () {
+		text: 'Expand All',
+		handler: function () {
 			var rows = _this.groupingFeature.view.getEl().query('.x-grid-group-body');
 
 			Ext.each(rows, function (row) {
-						_this.groupingFeature.expand(Ext.get(row));
-					});
+				_this.groupingFeature.expand(Ext.get(row));
+			});
 		}
 	}, {
-		text : 'Collapse All',
-		handler : function () {
+		text: 'Collapse All',
+		handler: function () {
 			var rows = _this.groupingFeature.view.getEl().query('.x-grid-group-body');
 
 			Ext.each(rows, function (row) {
-						_this.groupingFeature.collapse(Ext.get(row));
-					});
+				_this.groupingFeature.collapse(Ext.get(row));
+			});
 		}
 	});
 	tbar.push({
-			text : 'Clear Grouping',
-			iconCls : 'icon-clear-group',
-			handler : function () {
-				_this.groupingFeature.disable();
-			}
-		});
+		text: 'Clear Grouping',
+		iconCls: 'icon-clear-group',
+		handler: function () {
+			_this.groupingFeature.disable();
+		}
+	});
 
 	// Ext.state.Manager.setProvider(new Ext.state.CookieProvider());
-	
+
 	// grid creation
 	this.grid = Ext.create('Ext.grid.Panel', {
-		style : {
-			padding : 0
+		style: {
+			padding: 0
 		},
-		width : "100%",
-		height : "100%",
-		model : 'DataCollectionModel',
-		store : this.store,
-		resizable : true,
+		width: "100%",
+		height: "100%",
+		model: 'DataCollectionModel',
+		store: this.store,
+		resizable: true,
 		//height:800,
-		columns : columns,
-		title : this.title,
-		viewConfig : {
-			stripeRows : true,
-			enableTextSelection : true
+		columns: columns,
+		title: this.title,
+		viewConfig: {
+			stripeRows: true,
+			enableTextSelection: true
 		},
-		selModel : {
-			mode : 'SINGLE'
+		selModel: {
+			mode: 'SINGLE'
 		},
-		plugins : [cellEditing],
-		features : [_this.groupingFeature],
+		plugins: [cellEditing],
+		features: [_this.groupingFeature],
 
-		tbar : tbar,
+		tbar: tbar,
 		// paging bar on the bottom
-		bbar : bbar
-			// stateId: "dataCollectionGridStateId", // this is unique state ID
-			// stateful: true, // state should be preserved
-			// stateEvents: ['columnresize', 'columnmove', 'show', 'hide' ] //
-			// which event should cause store state
+		bbar: bbar
+		// stateId: "dataCollectionGridStateId", // this is unique state ID
+		// stateful: true, // state should be preserved
+		// stateEvents: ['columnresize', 'columnmove', 'show', 'hide' ] //
+		// which event should cause store state
 	});
 	if (this.pagingMode) {
 		this.store.load();
@@ -511,7 +511,7 @@ DataCollectionGrid.prototype._hideCol = function () {
 DataCollectionGrid.prototype._getColumns = function () {
 	var _this = this;
 	// render functions
-	
+
 	// render date
 	function renderStartDate(value, p, record) {
 		var time = Ext.Date.format(value, 'H:i:s');
@@ -522,16 +522,16 @@ DataCollectionGrid.prototype._getColumns = function () {
 	// render image prefix with link
 	function renderImagePrefix(value, p, record) {
 		return '<div style="white-space:normal !important;word-wrap: break-word">' + '<a href="' +
-		 _this.contextPath +
-		'/user/viewResults.do?reqCode=display&dataCollectionId=' + 
-		record.getId() + '">' + value + '</a>' + '</div>';
+			_this.contextPath +
+			'/user/viewResults.do?reqCode=display&dataCollectionId=' +
+			record.getId() + '">' + value + '</a>' + '</div>';
 	}
 
 	// render protein acronym
 	function renderProteinAcronym(value, p, record) {
 		if (record.data.pdbFileName && record.data.pdbFileName !== "") {
-			p.tdAttr = 'data-qtip="' + 
-			("pdb file uploaded:" + record.data.pdbFileName) + '"';
+			p.tdAttr = 'data-qtip="' +
+				("pdb file uploaded:" + record.data.pdbFileName) + '"';
 			return "<img src='../images/attach.png' border='0'  />" + value;
 		} else {
 			return value;
@@ -540,7 +540,7 @@ DataCollectionGrid.prototype._getColumns = function () {
 
 	// format nb with 2 digits
 	function renderFixed2(value, p, record) {
-		if (value) { 
+		if (value) {
 			return value.toFixed(2);
 		}
 		else {
@@ -550,10 +550,10 @@ DataCollectionGrid.prototype._getColumns = function () {
 
 	// format nb with 3 digits
 	function renderFixed3(value, p, record) {
-		if (value) { 
+		if (value) {
 			return value.toFixed(3);
 		}
-		else { 
+		else {
 			return "";
 		}
 	}
@@ -569,11 +569,11 @@ DataCollectionGrid.prototype._getColumns = function () {
 		popupMessage += "<TR><TD valign=middle><img src='" + icon3 +
 			"' border=0\/><\/TD><TD class='smallText_black' nowrap>" + mess3 + "<\/TD><\/TR>";
 		popupMessage += "<TR><TD valign=middle><img src='" + icon4 +
-		"' border=0\/><\/TD><TD class='smallText_black' nowrap>" + mess4 + "<\/TD><\/TR>";
+			"' border=0\/><\/TD><TD class='smallText_black' nowrap>" + mess4 + "<\/TD><\/TR>";
 		popupMessage += "<\/TABLE>";
 		return popupMessage;
 	}
-	
+
 	// render status with balls
 	function renderStatus(value, p, record) {
 		var icon1 = '../images/Sphere_White_12.png';
@@ -652,10 +652,10 @@ DataCollectionGrid.prototype._getColumns = function () {
 		}
 		//
 		var myToolTipText = statusPopup(icon1, mess1, icon2, mess2, icon3,
-				mess3, icon4, mess4);
+			mess3, icon4, mess4);
 		p.tdAttr = 'data-qtip="' + myToolTipText + '"';
 		return "<img src='" + icon1 + "' border=0>" + "<img src='" + icon2 + "' border=0>" + "<img src='" + icon3 + "' border=0>" +
-		"<img src='" + icon4 + "' border=0>";
+			"<img src='" + icon4 + "' border=0>";
 	}
 
 	// render completeness
@@ -684,20 +684,20 @@ DataCollectionGrid.prototype._getColumns = function () {
 			var s = "";
 			if (!(percentage1 === 0 && percentage2 === 0 && percentage3 === 0)) {
 				s += '<img " src="../images/percentImage_small.png" title="' +
-						percentage1 + '% (inner)" alt="' + percentage1 +
-						'% (inner)" class="percentImage' + colour1 +
-						'" style="background-position: ' + actualWidth1 +
-						'px 0pt; "/><br/>';
-				s += '<img  src="../images/percentImage_small.png" title="' + 
-						percentage2 + '% (outer)" alt="' + percentage2 + 
-						'% (outer)" class="percentImage' + colour2 + 
-						'" style="background-position: ' + actualWidth2 + 
-						'px 0pt; "/><br/>';
-				s += '<img  src="../images/percentImage_small.png" title="' + 
-						percentage3 + '% (overall)" alt="' + percentage3 + 
-						'% (overall)" class="percentImage' + colour3 + 
-						'" style="background-position: ' + actualWidth3 + 
-						'px 0pt; "/><br/>';
+					percentage1 + '% (inner)" alt="' + percentage1 +
+					'% (inner)" class="percentImage' + colour1 +
+					'" style="background-position: ' + actualWidth1 +
+					'px 0pt; "/><br/>';
+				s += '<img  src="../images/percentImage_small.png" title="' +
+					percentage2 + '% (outer)" alt="' + percentage2 +
+					'% (outer)" class="percentImage' + colour2 +
+					'" style="background-position: ' + actualWidth2 +
+					'px 0pt; "/><br/>';
+				s += '<img  src="../images/percentImage_small.png" title="' +
+					percentage3 + '% (overall)" alt="' + percentage3 +
+					'% (overall)" class="percentImage' + colour3 +
+					'" style="background-position: ' + actualWidth3 +
+					'px 0pt; "/><br/>';
 			}
 			return s;
 		}
@@ -707,51 +707,51 @@ DataCollectionGrid.prototype._getColumns = function () {
 	// render resolution
 	function renderResolution(value, p, record) {
 		if (record.data.autoProcStatisticsOverall && record.data.autoProcStatisticsOuter && record.data.autoProcStatisticsInner) {
-			var s = (record.data.autoProcStatisticsInner.resolutionLimitLow ? record.data.autoProcStatisticsInner.resolutionLimitLow : "") + 
-					" - " +
-					(record.data.autoProcStatisticsInner.resolutionLimitHigh ? record.data.autoProcStatisticsInner.resolutionLimitHigh : "") + "<br />";
+			var s = (record.data.autoProcStatisticsInner.resolutionLimitLow ? record.data.autoProcStatisticsInner.resolutionLimitLow : "") +
+				" - " +
+				(record.data.autoProcStatisticsInner.resolutionLimitHigh ? record.data.autoProcStatisticsInner.resolutionLimitHigh : "") + "<br />";
 			s += (record.data.autoProcStatisticsOuter.resolutionLimitLow ? record.data.autoProcStatisticsOuter.resolutionLimitLow : "") +
-					" - " +
-					(record.data.autoProcStatisticsOuter.resolutionLimitHigh ? record.data.autoProcStatisticsOuter.resolutionLimitHigh : "") + "<br />";
+				" - " +
+				(record.data.autoProcStatisticsOuter.resolutionLimitHigh ? record.data.autoProcStatisticsOuter.resolutionLimitHigh : "") + "<br />";
 			s += (record.data.autoProcStatisticsOverall.resolutionLimitLow ? record.data.autoProcStatisticsOverall.resolutionLimitLow : "") +
-					" - " +
-					(record.data.autoProcStatisticsOverall.resolutionLimitHigh ? record.data.autoProcStatisticsOverall.resolutionLimitHigh : "") + "<br />";
+				" - " +
+				(record.data.autoProcStatisticsOverall.resolutionLimitHigh ? record.data.autoProcStatisticsOverall.resolutionLimitHigh : "") + "<br />";
 			return s;
 		} else if (record.data.screeningOutput) {
 			return Number(record.data.screeningOutput.rankingResolution)
-					.toFixed(2);
+				.toFixed(2);
 		}
 		return "";
 	}
 
-	// render rsymm
 	function renderRsymm(value, p, record) {
 		if (record.data.autoProcStatisticsOverall && record.data.autoProcStatisticsOuter && record.data.autoProcStatisticsInner) {
-			var s = (record.data.autoProcStatisticsInner.rmerge ? Number(record.data.autoProcStatisticsInner.rmerge).toFixed(1): "") + "<br />";
-			s += (record.data.autoProcStatisticsOuter.rmerge ? Number(record.data.autoProcStatisticsOuter.rmerge).toFixed(1) : "") + "<br />";
-			s += (record.data.autoProcStatisticsOverall.rmerge ? Number(record.data.autoProcStatisticsOverall.rmerge).toFixed(1): "") + "<br />";
+			var s = (record.data.autoProcStatisticsInner.rmerge ? Number(record.data.autoProcStatisticsInner.rmerge).toFixed(3) : "") + "<br />";
+			s += (record.data.autoProcStatisticsOuter.rmerge ? Number(record.data.autoProcStatisticsOuter.rmerge).toFixed(3) : "") + "<br />";
+			s += (record.data.autoProcStatisticsOverall.rmerge ? Number(record.data.autoProcStatisticsOverall.rmerge).toFixed(3) : "") + "<br />";
 			return s;
 		}
 		return "";
 	}
+
 
 	// render unit cell
 	function renderUnitCell(value, p, record) {
 		var nbDec = 2;
 		if (record.data.autoProc) {
 			var s = (record.data.autoProc.refinedCellA ? Number(record.data.autoProc.refinedCellA).toFixed(nbDec) + ", " : "");
-			s += (record.data.autoProc.refinedCellB ? Number(record.data.autoProc.refinedCellB).toFixed(nbDec) + ", ": "");
-			s += (record.data.autoProc.refinedCellC ? Number(record.data.autoProc.refinedCellC).toFixed(nbDec) + "<br />": "");
+			s += (record.data.autoProc.refinedCellB ? Number(record.data.autoProc.refinedCellB).toFixed(nbDec) + ", " : "");
+			s += (record.data.autoProc.refinedCellC ? Number(record.data.autoProc.refinedCellC).toFixed(nbDec) + "<br />" : "");
 			s += (record.data.autoProc.refinedCellAlpha ? Number(record.data.autoProc.refinedCellAlpha).toFixed(nbDec) + ", " : "");
 			s += (record.data.autoProc.refinedCellBeta ? Number(record.data.autoProc.refinedCellBeta).toFixed(nbDec) + ", " : "");
-			s += (record.data.autoProc.refinedCellGamma ? Number(record.data.autoProc.refinedCellGamma).toFixed(nbDec): "");
+			s += (record.data.autoProc.refinedCellGamma ? Number(record.data.autoProc.refinedCellGamma).toFixed(nbDec) : "");
 			return s;
 		} else if (record.data.lattice) {
-			var s1 = (record.data.lattice.unitCell_a ? Number(record.data.lattice.unitCell_a).toFixed(nbDec) + ", ": "");
-			s1 += (record.data.lattice.unitCell_b ? Number(record.data.lattice.unitCell_b).toFixed(nbDec) + ", ": "");
-			s1 += (record.data.lattice.unitCell_c ? Number(record.data.lattice.unitCell_c).toFixed(nbDec) + "<br />": "");
-			s1 += (record.data.lattice.unitCell_alpha ? Number(record.data.lattice.unitCell_alpha).toFixed(nbDec) + ", ": "");
-			s1 += (record.data.lattice.unitCell_beta ? Number(record.data.lattice.unitCell_beta).toFixed(nbDec) + ", ": "");
+			var s1 = (record.data.lattice.unitCell_a ? Number(record.data.lattice.unitCell_a).toFixed(nbDec) + ", " : "");
+			s1 += (record.data.lattice.unitCell_b ? Number(record.data.lattice.unitCell_b).toFixed(nbDec) + ", " : "");
+			s1 += (record.data.lattice.unitCell_c ? Number(record.data.lattice.unitCell_c).toFixed(nbDec) + "<br />" : "");
+			s1 += (record.data.lattice.unitCell_alpha ? Number(record.data.lattice.unitCell_alpha).toFixed(nbDec) + ", " : "");
+			s1 += (record.data.lattice.unitCell_beta ? Number(record.data.lattice.unitCell_beta).toFixed(nbDec) + ", " : "");
 			s1 += (record.data.lattice.unitCell_gamma ? Number(record.data.lattice.unitCell_gamma).toFixed(nbDec) : "");
 			return s1;
 		}
@@ -774,11 +774,11 @@ DataCollectionGrid.prototype._getColumns = function () {
 
 	// column wrap
 	function columnWrap(value) {
-		if (value) { 
+		if (value) {
 			return '<div style="white-space:normal !important;">' + value + '</div>';
 		}
-		else { 
-			return  "";
+		else {
+			return "";
 		}
 	}
 
@@ -786,17 +786,17 @@ DataCollectionGrid.prototype._getColumns = function () {
 	function renderExperimentParameter(value, p, record) {
 		var icon = '../images/Info_16x16_01.png';
 		var myToolTipText = "";
-		myToolTipText += "Wavelength: " + (record.data.wavelength ? record.data.wavelength.toFixed(3): "");
+		myToolTipText += "Wavelength: " + (record.data.wavelength ? record.data.wavelength.toFixed(3) : "");
 		myToolTipText += "<br/>";
 		myToolTipText += "Transmission: " + (record.data.transmission ? record.data.transmission.toFixed(3) : "");
 		myToolTipText += "<br/>";
 		myToolTipText += "ex. Time: " + (record.data.exposureTime ? record.data.exposureTime.toFixed(2) : "");
 		myToolTipText += "<br/>";
-		myToolTipText += "PhiStart: " + (record.data.axisStart ? record.data.axisStart.toFixed(2): "");
+		myToolTipText += "PhiStart: " + (record.data.axisStart ? record.data.axisStart.toFixed(2) : "");
 		myToolTipText += "<br/>";
-		myToolTipText += "PhiRange: " + (record.data.axisRange ? record.data.axisRange.toFixed(2): "");
+		myToolTipText += "PhiRange: " + (record.data.axisRange ? record.data.axisRange.toFixed(2) : "");
 		myToolTipText += "<br/>";
-		myToolTipText += "Detector Resolution: " + (record.data.resolution ? record.data.resolution.toFixed(2): "");
+		myToolTipText += "Detector Resolution: " + (record.data.resolution ? record.data.resolution.toFixed(2) : "");
 		p.tdAttr = 'data-qtip="' + myToolTipText + '"';
 		return "<img src='" + icon + "' border=0>";
 	}
@@ -818,36 +818,36 @@ DataCollectionGrid.prototype._getColumns = function () {
 		}
 		var s = "";
 		if (ednaChecked) {
-			s += "<input checked='" + ednaChecked + "' name='rankIdList[" + 
-					record.data.dataCollectionId + 
-					"]' value='on' type='checkbox'>";
-			s += "<img  src='../images/checkbox_grey.png' id='rankIdImage[" + 
-					record.data.dataCollectionId + "]' style='display:none'>";
+			s += "<input checked='" + ednaChecked + "' name='rankIdList[" +
+				record.data.dataCollectionId +
+				"]' value='on' type='checkbox'>";
+			s += "<img  src='../images/checkbox_grey.png' id='rankIdImage[" +
+				record.data.dataCollectionId + "]' style='display:none'>";
 		}
 		if (autoProcChecked) {
-			s += "<input checked='" + autoProcChecked + 
-					"' name='rankIdAutoProcList[" + 
-					record.data.dataCollectionId + 
-					"]' value='on' type='checkbox' style='display:none'>";
-			s += "<img  src='../images/checkbox_grey.png' id='rankIdAutoProcImage[" + 
-					record.data.dataCollectionId + "]' style='display:none'>";
+			s += "<input checked='" + autoProcChecked +
+				"' name='rankIdAutoProcList[" +
+				record.data.dataCollectionId +
+				"]' value='on' type='checkbox' style='display:none'>";
+			s += "<img  src='../images/checkbox_grey.png' id='rankIdAutoProcImage[" +
+				record.data.dataCollectionId + "]' style='display:none'>";
 		}
-		if (!ednaChecked && !autoProcChecked) { 
+		if (!ednaChecked && !autoProcChecked) {
 			return "<img src='../images/checkbox_grey.png' border=0>";
 		}
-		else { 
+		else {
 			return s;
 		}
 	}
-	
+
 	// render Skip
 	function renderCheckBoxSkip(value, p, record) {
-		var s = "<input " + (value ? "checked='checked'" : "") + " property='skipIdList[" + 
-					record.data.dataCollectionId + 
-					"]'  value='1' type='checkbox'>";						
-		return s;		
+		var s = "<input " + (value ? "checked='checked'" : "") + " property='skipIdList[" +
+			record.data.dataCollectionId +
+			"]'  value='1' type='checkbox'>";
+		return s;
 	}
-	
+
 	// hide element
 	function actionItemRenderer(value, meta, record, rowIx, ColIx, store) {
 		if (!record.get('hasAutoProcAttachment')) {
@@ -859,211 +859,211 @@ DataCollectionGrid.prototype._getColumns = function () {
 	var columns = [];
 	if (this.displayLastCollect) {
 		columns.push({
-				text : 'Beamline<br/>Name',
-				dataIndex : 'beamLineName',
-				flex : 0.08,
-				id : 'beamLineName'
-			});
+			text: 'Beamline<br/>Name',
+			dataIndex: 'beamLineName',
+			flex: 0.08,
+			id: 'beamLineName'
+		});
 	}
 	if (this.isManager) {
 		columns.push({
-				text : 'Proposal',
-				dataIndex : 'proposal',
-				flex : 0.1,
-				id : 'proposal'
-			});
+			text: 'Proposal',
+			dataIndex: 'proposal',
+			flex: 0.1,
+			id: 'proposal'
+		});
 	}
-    if (this.isManager) {
-        columns.push({
-                        text : 'User',
-                        dataIndex : 'login',
-                        flex : 0.1,
-                        id : 'login'
-                });
-    }
-    
+	if (this.isManager) {
+		columns.push({
+			text: 'User',
+			dataIndex: 'login',
+			flex: 0.1,
+			id: 'login'
+		});
+	}
+
 	columns.push(
-	{
-			text : 'Image<br/>Prefix',
-			dataIndex : 'imagePrefix',
-			width : 70,
-			renderer : renderImagePrefix
+		{
+			text: 'Image<br/>Prefix',
+			dataIndex: 'imagePrefix',
+			width: 70,
+			renderer: renderImagePrefix
 		}, {
-			text : 'Run<br/>No',
-			dataIndex : 'dataCollectionNumber',
-			flex : 0.02
-		}, {
-			text : '#<br/>images',
-			dataIndex : 'numberOfImages',
-			flex : 0.05
+		text: 'Run<br/>No',
+		dataIndex: 'dataCollectionNumber',
+		flex: 0.02
+	}, {
+		text: '#<br/>images',
+		dataIndex: 'numberOfImages',
+		flex: 0.05
+	});
+
+	if (!this.displayLastCollect) {
+		columns.push({
+			text: 'Exp.<br/>Param.<br/>',
+			dataIndex: 'experimentParameters',
+			flex: 0.05,
+			renderer: renderExperimentParameter
 		});
 
-	if (!this.displayLastCollect) {
 		columns.push({
-				text : 'Exp.<br/>Param.<br/>',
-				dataIndex : 'experimentParameters',
-				flex : 0.05,
-				renderer : renderExperimentParameter
-			});
-
-		columns.push({
-				text : 'Wavelenth',
-				dataIndex : 'wavelength',
-				flex : 0.07,
-				renderer : renderFixed3
-			}, {
-				text : 'Transm.',
-				dataIndex : 'transmission',
-				flex : 0.07,
-				renderer : renderFixed3
-			});
+			text: 'Wavelenth',
+			dataIndex: 'wavelength',
+			flex: 0.07,
+			renderer: renderFixed3
+		}, {
+			text: 'Transm.',
+			dataIndex: 'transmission',
+			flex: 0.07,
+			renderer: renderFixed3
+		});
 		if (this.isIndustrial) {
 			columns.push({
-					text : 'Distance',
-					dataIndex : 'detectorDistance',
-					flex : 0.05,
-					renderer : renderFixed2
-				});
+				text: 'Distance',
+				dataIndex: 'detectorDistance',
+				flex: 0.05,
+				renderer: renderFixed2
+			});
 		}
 		columns.push({
-				text : 'Ex.<br>Time',
-				dataIndex : 'exposureTime',
-				flex : 0.05,
-				renderer : renderFixed3
-			}, {
-				text : 'Phi<br>start',
-				dataIndex : 'axisStart',
-				flex : 0.05,
-				renderer : renderFixed2
-			}, {
-				text : 'Phi<br>range',
-				dataIndex : 'axisRange',
-				flex : 0.05,
-				renderer : renderFixed2
-			});
+			text: 'Ex.<br>Time',
+			dataIndex: 'exposureTime',
+			flex: 0.05,
+			renderer: renderFixed3
+		}, {
+			text: 'Phi<br>start',
+			dataIndex: 'axisStart',
+			flex: 0.05,
+			renderer: renderFixed2
+		}, {
+			text: 'Phi<br>range',
+			dataIndex: 'axisRange',
+			flex: 0.05,
+			renderer: renderFixed2
+		});
 		if (this.isIndustrial) {
 			columns.push({
-					text : 'Xbeam',
-					dataIndex : 'xbeam',
-					flex : 0.05,
-					renderer : renderFixed2
-				}, {
-					text : 'Ybeam',
-					dataIndex : 'ybeam',
-					flex : 0.05,
-					renderer : renderFixed2
-				});
+				text: 'Xbeam',
+				dataIndex: 'xbeam',
+				flex: 0.05,
+				renderer: renderFixed2
+			}, {
+				text: 'Ybeam',
+				dataIndex: 'ybeam',
+				flex: 0.05,
+				renderer: renderFixed2
+			});
 		}
 		columns.push({
-				text : 'Detector<br/>Resolution',
-				dataIndex : 'resolution',
-				flex : 0.07,
-				renderer : renderFixed2
-			});
+			text: 'Detector<br/>Resolution',
+			dataIndex: 'resolution',
+			flex: 0.07,
+			renderer: renderFixed2
+		});
 	}
 	columns.push({
-			text : 'Status',
-			dataIndex : 'status',
-			flex : 0.05,
-			renderer : renderStatus
-		}, {
-			text : 'Space<br/>Group',
-			dataIndex : 'autoProc',
-			width : 70,
-			renderer : renderSpaceGroup
-		}, {
-			text : 'Completeness',
-			dataIndex : 'completeness',
-			width : 70,
-			renderer : renderCompleteness
-		}, {
-			text : 'Resolution',
-			dataIndex : 'resolution',
-			width : 80,
-			renderer : renderResolution
-		}, {
-			text : 'Rsymm<br/><small><i>Inner<br/>Outer<br/>Overall</i></small>',
-			dataIndex : 'autoProcStatisticsOverall',
-			width : 40,
-			renderer : renderRsymm
-		}, {
-			text : 'Unit_cell<br/><small><i>a, b, c<br/>alpha, beta, gamma</i></small>',
-			dataIndex : 'autoProcStatisticsInner',
-			width : 120,
-			renderer : renderUnitCell
-		}, {
-			text : 'Exp.<br/>Type',
-			dataIndex : 'experimentType',
-			flex : 0.05
-		}, {
-			text : 'Protein<br>Acronym',
-			dataIndex : 'proteinAcronym',
-			flex : 0.05,
-			renderer : renderProteinAcronym
-		}, {
-			text : 'Start<br/>time',
-			dataIndex : 'startTime',
-			width : 75,
-			renderer : renderStartDate
-		} );
+		text: 'Status',
+		dataIndex: 'status',
+		flex: 0.05,
+		renderer: renderStatus
+	}, {
+		text: 'Space<br/>Group',
+		dataIndex: 'autoProc',
+		width: 70,
+		renderer: renderSpaceGroup
+	}, {
+		text: 'Completeness',
+		dataIndex: 'completeness',
+		width: 70,
+		renderer: renderCompleteness
+	}, {
+		text: 'Resolution',
+		dataIndex: 'resolution',
+		width: 80,
+		renderer: renderResolution
+	}, {
+		text: 'Rsymm<br/><small><i>Inner<br/>Outer<br/>Overall</i></small>',
+		dataIndex: 'autoProcStatisticsOverall',
+		width: 40,
+		renderer: renderRsymm
+	}, {
+		text: 'Unit_cell<br/><small><i>a, b, c<br/>alpha, beta, gamma</i></small>',
+		dataIndex: 'autoProcStatisticsInner',
+		width: 120,
+		renderer: renderUnitCell
+	}, {
+		text: 'Exp.<br/>Type',
+		dataIndex: 'experimentType',
+		flex: 0.05
+	}, {
+		text: 'Protein<br>Acronym',
+		dataIndex: 'proteinAcronym',
+		flex: 0.05,
+		renderer: renderProteinAcronym
+	}, {
+		text: 'Start<br/>time',
+		dataIndex: 'startTime',
+		width: 75,
+		renderer: renderStartDate
+	});
 
 	if (!this.displayLastCollect) {
 		columns.push({
-				header : 'Sample<br/>Ranking',
-				dataIndex : 'dataCollectionId',
-				flex : 0.05,
-				renderer : renderCheckBoxRank
-			});
+			header: 'Sample<br/>Ranking',
+			dataIndex: 'dataCollectionId',
+			flex: 0.05,
+			renderer: renderCheckBoxRank
+		});
 	}
-	
+
 	if (!this.isIndustrial) {
 		columns.push(
 			{
-				xtype : 'checkcolumn',
-				header : 'Skip',
-				dataIndex : 'skipForReport',
-				flex : 0.04,
-				renderer : renderCheckBoxSkip
+				xtype: 'checkcolumn',
+				header: 'Skip',
+				dataIndex: 'skipForReport',
+				flex: 0.04,
+				renderer: renderCheckBoxSkip
 			}
 		);
 	}
-	
+
 	if (this.displayLastCollect || this.isIndustrial) {
 		columns.push({
-				text : 'Comments',
-				dataIndex : 'comments',
-				flex : 0.2,
-				renderer : columnWrap
-			});
+			text: 'Comments',
+			dataIndex: 'comments',
+			flex: 0.2,
+			renderer: columnWrap
+		});
 	} else {
 		columns.push({
-				text : 'Comments',
-				dataIndex : 'comments',
-				flex : 0.2,
-				editor : {
-					xtype : 'textfield',
-					allowBlank : true
-				},
-				renderer : columnWrap
-			});
+			text: 'Comments',
+			dataIndex: 'comments',
+			flex: 0.2,
+			editor: {
+				xtype: 'textfield',
+				allowBlank: true
+			},
+			renderer: columnWrap
+		});
 	}
-	
-	columns.push({	
-		xtype : 'actioncolumn',
-		width : 50,
-		header : 'Download<br>autoproc<br>files',		
-		items : [{
-			icon : '../images/download.png',
-			tooltip : 'Download autoproc',
-			getClass : actionItemRenderer,
-			handler : function (grid, rowIndex, colIndex) {
+
+	columns.push({
+		xtype: 'actioncolumn',
+		width: 50,
+		header: 'Download<br>autoproc<br>files',
+		items: [{
+			icon: '../images/download.png',
+			tooltip: 'Download autoproc',
+			getClass: actionItemRenderer,
+			handler: function (grid, rowIndex, colIndex) {
 				// console.log("View collect: " + rowIndex + " = " +_this.store.getAt(rowIndex).data.dataCollectionId);
 				_this.downloadAutoproc(_this.store.getAt(rowIndex).data.dataCollectionId);
 			}
 		}],
-		sortable : false
+		sortable: false
 	});
-	
+
 	return columns;
 
 };
@@ -1071,8 +1071,8 @@ DataCollectionGrid.prototype._getColumns = function () {
 
 // redirection to the detail of a collect
 DataCollectionGrid.prototype.viewDataCollection = function (dataCollectionId) {
-	document.location.href = this.contextPath + 
-			"/menuSelected.do?leftMenuId=-1&topMenuId=16&targetUrl=/user/viewDataCollection.do?reqCode=displayForDataCollectionGroup&dataCollectionGroupId=" + dataCollectionId;
+	document.location.href = this.contextPath +
+		"/menuSelected.do?leftMenuId=-1&topMenuId=16&targetUrl=/user/viewDataCollection.do?reqCode=displayForDataCollectionGroup&dataCollectionGroupId=" + dataCollectionId;
 };
 
 
@@ -1177,7 +1177,7 @@ DataCollectionGrid.prototype.getListDataCollectionSkip = function () {
 	var dataCollectionIds = [];
 	for (var i = this.minDCId; i <= this.maxDCId; i++) {
 		var skipList = document.getElementsByName("skipIdList[" + i + "]");
-		if (skipList != null && skipList.item(0) != null && skipList.item(0) == false ) {
+		if (skipList != null && skipList.item(0) != null && skipList.item(0) == false) {
 			dataCollectionIds.push(i);
 		}
 	}
@@ -1189,6 +1189,6 @@ DataCollectionGrid.prototype.getListDataCollectionSkip = function () {
 DataCollectionGrid.prototype.downloadAutoproc = function (dataCollectionId) {
 	var rmerge = this.rMergeCutoff;
 	var isigma = this.iSigmaCutoff;
-	document.location.href = this.contextPath +  "/menuSelected.do?leftMenuId=-1&topMenuId=16&targetUrl=/user/viewDataCollection.do?reqCode=download&dataCollectionId=" + dataCollectionId + "&rmerge=" + rmerge + "&isigma=" + isigma + "&anomalous=false";
+	document.location.href = this.contextPath + "/menuSelected.do?leftMenuId=-1&topMenuId=16&targetUrl=/user/viewDataCollection.do?reqCode=download&dataCollectionId=" + dataCollectionId + "&rmerge=" + rmerge + "&isigma=" + isigma + "&anomalous=false";
 	// "/menuSelected.do?leftMenuId=-1&topMenuId=16&targetUrl=/user/viewDataCollection.do?reqCode=download&dataCollectionId=" + dataCollectionId + "&rmerge=" + vdcForm.getRMergeCutoff() + "&isigma=" + vdcForm.getISigmaCutoff() + "&anomalous=false";
 };

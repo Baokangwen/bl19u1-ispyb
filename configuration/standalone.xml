@@ -83,7 +83,7 @@
     </management>
 
     <profile>
-         <subsystem xmlns="urn:jboss:domain:logging:2.0">
+        <subsystem xmlns="urn:jboss:domain:logging:2.0">
             <console-handler name="CONSOLE">
                 <level name="INFO"/>
                 <formatter>
@@ -173,7 +173,7 @@
         </subsystem>
         <subsystem xmlns="urn:jboss:domain:datasources:2.0">
             <datasources>
-                 <datasource jndi-name="java:jboss/ispybconfigDS" pool-name="ispybconfigDS" enabled="true" use-java-context="true">
+                <datasource jndi-name="java:jboss/ispybconfigDS" pool-name="ispybconfigDS" enabled="true" use-java-context="true">
                     <connection-url>jdbc:mysql://pydevserv.esrf.fr:3308/pyconfig</connection-url>
                     <driver>mysql-connector-java-5.1.21.jar</driver>
                     <security>
@@ -443,7 +443,7 @@
                         <entry name="java:global/jms/queue/pdfRegenerator"/>
                         <durable>true</durable>
                     </jms-queue>
-                 </jms-destinations>
+                </jms-destinations>
             </hornetq-server>
         </subsystem>
         <subsystem xmlns="urn:jboss:domain:naming:2.0">
@@ -473,14 +473,14 @@
                     <authentication>
                         <login-module code="ispyb.server.security.LdapLoginModule" flag="required">
                             <module-option name="java.naming.factory.initial" value="com.sun.jndi.ldap.LdapCtxFactory"/>
-                            <module-option name="java.naming.provider.url" value="ldap://10.30.61.223:389/"/>
+                            <module-option name="java.naming.provider.url" value="ldap://10.30.61.223:3890/"/>
                             <module-option name="java.naming.security.authentication" value="simple"/>
                             <module-option name="allowEmptyPasswords" value="false"/>
                             <module-option name="principalDNPrefix" value="uid="/>
-                            <module-option name="principalDNSuffix" value=",ou=People,dc=esrf,dc=fr"/>
-                            <module-option name="groupUniqueMember" value="uniqueMember"/>
+                            <module-option name="principalDNSuffix" value=",ou=People,dc=beamline,dc=local"/>
+                            <module-option name="groupUniqueMember" value="member"/>
                             <module-option name="groupAttributeID" value="cn"/>
-                            <module-option name="groupCtxDN" value="ou=Pxwebgroups,dc=esrf,dc=fr"/>
+                            <module-option name="groupCtxDN" value="ou=groups,dc=beamline,dc=local"/>
                         </login-module>
                     </authentication>
                 </security-domain>
@@ -488,14 +488,14 @@
                     <authentication>
                         <login-module code="bcr.client.security.util.LdapLoginModule" flag="required">
                             <module-option name="java.naming.factory.initial" value="com.sun.jndi.ldap.LdapCtxFactory"/>
-                            <module-option name="java.naming.provider.url" value="ldap://10.30.61.223:389/"/>
+                            <module-option name="java.naming.provider.url" value="ldap://10.30.61.223:3890/"/>
                             <module-option name="java.naming.security.authentication" value="simple"/>
                             <module-option name="allowEmptyPasswords" value="false"/>
                             <module-option name="principalDNPrefix" value="uid="/>
-                            <module-option name="principalDNSuffix" value=",ou=People,dc=esrf,dc=fr"/>
-                            <module-option name="groupUniqueMember" value="uniqueMember"/>
+                            <module-option name="principalDNSuffix" value=",ou=people,dc=beamline,dc=local"/>
+                            <module-option name="groupUniqueMember" value="member"/>
                             <module-option name="groupAttributeID" value="cn"/>
-                            <module-option name="groupCtxDN" value="ou=Pxwebgroups,dc=esrf,dc=fr"/>
+                            <module-option name="groupCtxDN" value="ou=groups,dc=beamline,dc=local"/>
                         </login-module>
                     </authentication>
                 </security-domain>
@@ -532,7 +532,7 @@
         <subsystem xmlns="urn:jboss:domain:undertow:1.2">
             <buffer-cache name="default"/>
             <server name="default-server">
-				<ajp-listener name="ajp" socket-binding="ajp" max-parameters="20000"/>
+                <ajp-listener name="ajp" socket-binding="ajp" max-parameters="20000"/>
                 <http-listener name="default" socket-binding="http" proxy-address-forwarding="true" max-parameters="20000"/>
 
                 <host name="default-host" alias="localhost">

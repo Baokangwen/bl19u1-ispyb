@@ -89,6 +89,6 @@ public class LogoffAction extends Action {
 			return new ActionForward(Constants.USER_PORTAL_URL, true);
 		}
 		
-		return mapping.findForward("success");
+		return new ActionForward("/", true);
 	}
 }

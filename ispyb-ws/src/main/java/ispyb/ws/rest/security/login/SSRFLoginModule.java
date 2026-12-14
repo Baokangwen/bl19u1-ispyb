@@ -11,15 +11,15 @@ import java.util.List;
 import java.util.Properties;
 
 public class SSRFLoginModule {
-	  private	static String groupUniqueMemberName = "uniqueMember";
-	  private	static String principalDNSuffix = ",ou=people,dc=beamline,dc=local";
-	  private	static String groupCtxDN = "ou=groups,dc=beamline,dc=local";
-	  private	static String principalDNPrefix = "uid=";
-	  private	static String groupAttributeID = "cn";
-	  private	static String server = "ldap://10.30.61.223:3890/";
+	// private static String groupUniqueMemberName = "uniqueMember";
+	private static String groupUniqueMemberName = "member";
+	private static String principalDNSuffix = ",ou=people,dc=beamline,dc=local";
+	private static String groupCtxDN = "ou=groups,dc=beamline,dc=local";
+	private static String principalDNPrefix = "uid=";
+	private static String groupAttributeID = "cn";
+	private static String server = "ldap://10.30.61.223:3890/";
 
-
-	protected static Properties getConnectionProperties(String username, String password){
+	protected static Properties getConnectionProperties(String username, String password) {
 		Properties env = new Properties();
 		env.put("java.naming.factory.initial", "com.sun.jndi.ldap.LdapCtxFactory");
 		env.put("principalDNPrefix", principalDNPrefix);
@@ -37,7 +37,7 @@ public class SSRFLoginModule {
 
 	}
 
-	protected static String getFilter(String username){
+	protected static String getFilter(String username) {
 		String userDN = principalDNPrefix + username + principalDNSuffix;
 		return new StringBuffer().append("(&")
 				.append("(objectClass=groupOfUniqueNames)")
@@ -46,22 +46,19 @@ public class SSRFLoginModule {
 				.append(")").append(")").toString();
 	}
 
-
-
 	public static List<String> authenticate(String username, String password)
 			throws Exception {
 
 		List<String> myRoles = new ArrayList<String>();
 
-		if (!password.isEmpty()){
+		if (!password.isEmpty()) {
 			InitialLdapContext ctx = new InitialLdapContext(getConnectionProperties(username, password), null);
-
 
 			// Set up search constraints
 			SearchControls cons = new SearchControls();
 			cons.setSearchScope(SearchControls.SUBTREE_SCOPE);
 			// Search
-			NamingEnumeration<SearchResult> answer = ctx.search(groupCtxDN, getFilter(username),cons);
+			NamingEnumeration<SearchResult> answer = ctx.search(groupCtxDN, getFilter(username), cons);
 
 			System.out.println(answer);
 
@@ -81,11 +78,10 @@ public class SSRFLoginModule {
 				}
 			}
 			/** Any validated user is in role User */
-			if (myRoles.size() == 0){
+			if (myRoles.size() == 0) {
 				myRoles.add("User");
 			}
-		}
-		else{
+		} else {
 			throw new Exception("Empty passwords are not allowed");
 		}
 		return myRoles;

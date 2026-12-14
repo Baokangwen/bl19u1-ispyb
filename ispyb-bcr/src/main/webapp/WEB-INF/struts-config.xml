@@ -64,7 +64,7 @@
       <forward
         name="logoffPage"
         path="/logoff"
-        redirect="false"
+        redirect="true"
       />
       <forward
         name="success"

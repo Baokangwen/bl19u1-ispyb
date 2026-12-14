@@ -597,7 +597,7 @@
       <forward
         name="logout"
         path="/welcomeUnauthorizedPage.do"
-        redirect="false"
+        redirect="true"
       />
       <forward
         name="unauthorizedAccess"
